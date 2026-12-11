@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Propuesta B · Atlas de campo · Cobertura Central</title>
+<style>
+:root{--papel:#f4efe4;--papel2:#ebe4d4;--tinta:#22201b;--sepia:#6a6153;--regla:#cfc5b2;--bosque:#24513b;--ocre:#a8562a;--n2:#2f7fb0;--n3:#c46a1c;--n4:#b8306e;
+  color-scheme:light;font:15px/1.5 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papel);color:var(--tinta);accent-color:var(--bosque)}
+::selection{background:#e6c99a}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--ocre);outline-offset:2px}
+.serif{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+.cabecera{border-bottom:3px double var(--regla);padding:18px 32px 0;display:grid;grid-template-columns:1fr auto;align-items:end;gap:10px 30px}
+.cabecera h1{margin:0;font:500 30px/1.05 "Iowan Old Style","Palatino Linotype",Georgia,serif;letter-spacing:-.01em}
+.cabecera p{margin:4px 0 12px;color:var(--sepia);font-size:13.5px}
+nav{grid-column:1/-1;display:flex;gap:26px;border-top:1px solid var(--regla);padding-top:2px}
+nav button{background:none;border:0;padding:10px 0;color:var(--sepia);font-size:14px;border-bottom:2px solid transparent}
+nav button[aria-current=page]{color:var(--tinta);border-color:var(--tinta);font-weight:600}
+nav button:disabled{opacity:.45;cursor:not-allowed}
+.colofon{font-size:12.5px;color:var(--sepia);text-align:right;line-height:1.6;padding-bottom:12px}
+.colofon b{color:var(--tinta);font-weight:600}
+.colofon .no{color:var(--ocre)}
+main{padding:22px 32px 40px}
+.vista[hidden]{display:none}
+.lamina{display:grid;grid-template-columns:minmax(330px,420px) 1fr;gap:34px;align-items:start}
+.texto h2{font:500 22px/1.2 "Iowan Old Style","Palatino Linotype",Georgia,serif;margin:0 0 8px}
+.lead{color:var(--sepia);margin:0 0 18px;max-width:52ch}
+.cifras{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--tinta);border-bottom:1px solid var(--regla);margin-bottom:20px}
+.cifras div{padding:10px 12px 10px 0}
+.cifras div+div{border-left:1px solid var(--regla);padding-left:14px}
+.cifras b{display:block;font:500 28px/1.1 "Iowan Old Style",Georgia,serif}
+.cifras small{color:var(--sepia);font-size:12.5px}
+h3{font-size:12.5px;font-weight:700;letter-spacing:.03em;margin:22px 0 6px;color:var(--sepia)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-weight:600;font-size:12px;color:var(--sepia);border-bottom:1px solid var(--tinta);padding:6px 6px 6px 0}
+td{padding:7px 6px 7px 0;border-bottom:1px solid var(--regla);vertical-align:top}
+tbody tr{cursor:pointer}
+tbody tr:hover td{background:var(--papel2)}
+tbody tr[aria-selected=true] td{background:#e7dcc3}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.ref{font:600 12px "Cascadia Mono",Consolas,monospace;color:var(--sepia)}
+.c{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0}
+.plancha{position:relative;border:1px solid var(--tinta);background:#f8f4ea;padding:0}
+.plancha svg{display:block;width:100%;height:min(74vh,720px)}
+.distrito{fill:#efe7d6;stroke:#8f8471;stroke-width:.6}
+.distrito:hover{stroke:var(--tinta);stroke-width:1.2}
+.punto{stroke:#f8f4ea;stroke-width:1.5;cursor:pointer}
+.punto.n2{fill:var(--n2)}.punto.n3{fill:var(--n3)}.punto.n4{fill:var(--n4)}
+.punto.activo{stroke:var(--tinta);stroke-width:2.5}
+.marco{position:absolute;inset:8px;border:1px solid #b9ad97;pointer-events:none}
+.rotulo{position:absolute;left:22px;top:20px;max-width:300px;background:#f8f4eaee;padding:10px 12px;border:1px solid var(--regla);font-size:12.5px}
+.rotulo strong{display:block;font:500 16px/1.2 "Iowan Old Style",Georgia,serif;margin-bottom:3px}
+.convenciones{position:absolute;right:22px;bottom:20px;background:#f8f4eaee;border:1px solid var(--regla);padding:10px 12px;font-size:12px;display:grid;gap:5px}
+.rampa{display:inline-block;width:90px;height:8px;vertical-align:0;margin:0 6px;background:linear-gradient(90deg,#efe7d6,#a8562a);border:1px solid #b9ad97}
+.norte{position:absolute;right:28px;top:22px;font:600 12px Georgia,serif;text-align:center;color:var(--sepia)}
+.ficha{margin-top:18px;border-top:1px solid var(--tinta);padding-top:12px}
+.ficha h4{margin:0;font:500 19px/1.25 "Iowan Old Style",Georgia,serif}
+.triada{display:grid;grid-template-columns:repeat(3,1fr);margin:12px 0;border:1px solid var(--regla)}
+.triada div{padding:8px 10px}.triada div+div{border-left:1px solid var(--regla)}
+.triada small{display:block;font-size:11.5px;color:var(--sepia)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:13.5px;margin:10px 0}
+dt{color:var(--sepia)}dd{margin:0}
+.acciones{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{border:1px solid var(--tinta);background:none;padding:7px 13px}
+.btn:hover{background:var(--papel2)}
+.btn.prim{background:var(--tinta);color:var(--papel)}
+.nota{font-size:12px;color:var(--sepia);margin-top:10px;max-width:60ch}
+/* verificación */
+.par{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.par figure{margin:0}.par img{width:100%;display:block;border:1px solid var(--tinta)}
+.par figcaption{font-size:12.5px;color:var(--sepia);padding-top:6px}
+.comparador{position:relative;aspect-ratio:1;max-width:620px;border:1px solid var(--tinta);overflow:hidden;--corte:50%}
+.comparador img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.comparador .despues{position:absolute;inset:0}
+.comparador::after{content:"";position:absolute;top:0;bottom:0;left:var(--corte);width:2px;background:#f8f4ea;box-shadow:0 0 0 1px var(--tinta);pointer-events:none}
+.comparador input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize}
+.comparador .etq{position:absolute;bottom:8px;background:#f8f4eaee;padding:2px 7px;font-size:12px}
+.etq.izq{left:8px}.etq.der{right:8px}
+.verif{display:grid;grid-template-columns:minmax(0,620px) 1fr;gap:34px}
+@media(max-width:980px){.lamina,.verif{grid-template-columns:1fr}.plancha{order:-1}.plancha svg{height:60vh}}
+@media(max-width:620px){.cabecera{grid-template-columns:1fr;padding:14px 16px 0}.colofon{text-align:left}main{padding:16px}nav{gap:16px;overflow:auto}.rotulo{position:static;max-width:none;border:0;border-bottom:1px solid var(--regla)}.convenciones{position:static;border:0;border-top:1px solid var(--regla)}.norte{display:none}}
+</style>
+</head>
+<body>
+<header class="cabecera">
+  <div><h1>Cobertura Central</h1><p>Monitoreo de alertas de pérdida de bosque · Veraguas, Coclé, Herrera y Los Santos</p></div>
+  <div class="colofon">Fuente: GFW alertas integradas, versión <b>v20261210</b> (consultada 10 dic 2026)<br><span class="no">Sincronización periódica: no configurada.</span> Se muestra el piloto histórico.</div>
+  <nav aria-label="Módulos"><button data-v="monitoreo" aria-current="page">Centro de monitoreo</button><button data-v="verificacion">Verificación</button><button disabled title="Fase 3">Alertas</button><button disabled title="Fase 3">Seguimiento</button><button disabled title="Fase 3">Análisis y reportes</button></nav>
+</header>
+<main>
+  <section class="vista lamina" data-vista="monitoreo">
+    <div class="texto">
+      <h2>Corte piloto: 1 de febrero al 30 de abril de 2026</h2>
+      <p class="lead">Las alertas satelitales indican un posible cambio en la vegetación. Cada una se ordena por prioridad operativa y se verifica con imágenes Sentinel-2 antes de abrir un caso.</p>
+      <div class="cifras">
+        <div><b id="c-ha"></b><small>ha representadas por celdas con alerta de confianza alta o máxima. No equivalen a deforestación confirmada.</small></div>
+        <div><b id="c-ver"></b><small>alertas de una muestra aleatoria mostraron cambio visible, entre las evaluables. No es la precisión del sistema.</small></div>
+      </div>
+      <h3>Registro de alertas por prioridad</h3>
+      <table><thead><tr><th>Ref.</th><th>Distrito</th><th>Detección</th><th class="num">Prior.</th><th>Verificación</th></tr></thead><tbody id="registro"></tbody></table>
+      <div class="ficha" id="ficha" aria-live="polite"></div>
+    </div>
+    <figure class="plancha" style="margin:0">
+      <svg id="svg" role="group" aria-label="Mapa de distritos y alertas revisadas"></svg>
+      <div class="marco"></div>
+      <div class="rotulo"><strong>Lámina 1 · Alertas revisadas</strong>58 puntos: 8 casos dirigidos y 50 de muestra aleatoria. El tono de cada distrito indica las hectáreas con alerta del período.</div>
+      <div class="norte">N<br>↑</div>
+      <div class="convenciones"><span><i class="c" style="background:var(--n2)"></i>Nominal <i class="c" style="background:var(--n3);margin-left:8px"></i>Alta <i class="c" style="background:var(--n4);margin-left:8px"></i>Máxima <span style="color:var(--sepia)">· confianza satelital</span></span><span>Ha con alerta por distrito: menos<i class="rampa"></i>más</span></div>
+    </figure>
+  </section>
+  <section class="vista verif" data-vista="verificacion" hidden>
+    <div><div class="comparador" id="comp"></div><p class="nota">Desliza para comparar. El centro de la imagen corresponde a la celda de la alerta. Recortes de 640 m, Sentinel-2 L2A en color natural.</p></div>
+    <div class="texto" id="ficha-v"></div>
+  </section>
+</main>
+<script src="datos.js"></script><script src="rcp06.js"></script><script src="comun.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+let activo=ALERTAS[0].caso;
+const totalHa=D.distritos.reduce((s,d)=>s+d.area,0);
+const m=D.muestra.filter(r=>r.result==='Cambio visible').length, ev=D.muestra.filter(r=>r.result==='Cambio visible'||r.result==='Sin cambio visible').length;
+$('#c-ha').textContent=fmtHa.format(totalHa);
+$('#c-ver').textContent=m+' de '+ev;
+function ficha(a){
+  return `<span class="ref">${a.caso} · ${a.origen}</span><h4>${a.district}, ${a.province}</h4>
+  <div class="triada"><div><small>Confianza satelital</small>${NIVEL[a.level]}</div><div><small>Prioridad operativa</small>${a.prioridad} · ${banda(a.prioridad)}</div><div><small>Verificación</small>${a.result}</div></div>
+  <dl><dt>Detección</dt><dd>${fecha(a.date)}</dd><dt>Coordenadas</dt><dd>${a.lat.toFixed(5)}, ${a.lon.toFixed(5)}</dd>${a.before?`<dt>Imágenes</dt><dd>${fecha(a.before.date)} y ${fecha(a.after.date)}</dd>`:''}<dt>Observación</dt><dd>${a.notes||'—'}</dd></dl>
+  <div class="acciones"><button class="btn prim" data-ir="verificacion">Ver verificación</button><button class="btn">Abrir caso</button></div>
+  <p class="nota">Prioridad operativa = 60 % confianza satelital + 40 % hectáreas con alerta del distrito. Criterio provisional, sin tamaño del grupo ni áreas protegidas.</p>`;
+}
+function render(){
+  $('#registro').innerHTML=ALERTAS.slice(0,12).map(a=>`<tr aria-selected="${a.caso===activo}" data-c="${a.caso}" tabindex="0"><td class="ref">${a.caso}</td><td><i class="c" style="background:var(--n${a.level})"></i>${a.district}</td><td>${fecha(a.date)}</td><td class="num">${a.prioridad}</td><td>${a.result}</td></tr>`).join('')+`<tr><td colspan="5" style="color:var(--sepia);font-size:12.5px">12 de ${ALERTAS.length} alertas · el registro completo va en el módulo Alertas</td></tr>`;
+  $('#ficha').innerHTML=ficha(ALERTAS.find(a=>a.caso===activo));
+  dibujarMapa($('#svg'),{activo,margen:40,radio:x=>x.level===4?7:x.level===3?5.5:4.3,
+    colorDistrito:d=>`color-mix(in oklch,#efe7d6,#a8562a ${Math.round(100*Math.sqrt(d.area/maxHa))}%)`,
+    alSeleccionar:x=>{activo=x.caso;render();}});
+}
+function ir(v){
+  document.querySelectorAll('nav button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  document.querySelectorAll('.vista').forEach(s=>s.hidden=s.dataset.vista!==v);
+  if(v==='monitoreo')render();
+  if(v==='verificacion'){comparador($('#comp'));$('#ficha-v').innerHTML='<div class="ficha" style="border:0;margin:0;padding:0">'+ficha(ALERTAS.find(a=>a.caso==='RC-P06'))+'</div>';}
+}
+document.addEventListener('click',e=>{
+  const n=e.target.closest('nav button');if(n&&!n.disabled)ir(n.dataset.v);
+  const c=e.target.closest('[data-c]');if(c){activo=c.dataset.c;render();}
+  const g=e.target.closest('[data-ir]');if(g)ir(g.dataset.ir);
+});
+document.addEventListener('keydown',e=>{const c=e.target.closest('tr[data-c]');if(c&&e.key==='Enter'){activo=c.dataset.c;render();}});
+addEventListener('resize',()=>{if(!document.querySelector('[data-vista=monitoreo]').hidden)render();});
+ir('monitoreo');
+</script>
+</body>
+</html>

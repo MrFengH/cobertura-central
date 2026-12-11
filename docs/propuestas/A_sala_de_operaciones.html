@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Propuesta A · Sala de operaciones · Cobertura Central</title>
+<style>
+:root{--bg:#0d1512;--panel:#121d19;--raise:#182621;--line:#24352e;--ink:#e3ece6;--mut:#8ea397;--dim:#5f7369;--amber:#f0a23b;--n2:#3d9fd6;--n3:#de7a22;--n4:#e2408a;--ok:#4fae7b;
+  color-scheme:dark;font:13px/1.45 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);display:grid;grid-template-rows:auto 1fr;accent-color:var(--amber)}
+::selection{background:#f0a23b55}*{scrollbar-width:thin;scrollbar-color:#2c4038 transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.mono{font-family:"Cascadia Mono",Consolas,monospace;font-size:.92em}
+header{display:flex;align-items:stretch;border-bottom:1px solid var(--line);background:var(--panel);min-height:46px}
+.marca{display:flex;align-items:center;gap:9px;padding:0 16px;font-weight:650;letter-spacing:.01em;border-right:1px solid var(--line)}
+.marca svg{width:16px;height:16px}
+nav{display:flex}
+nav button{background:none;border:0;border-right:1px solid var(--line);padding:0 16px;color:var(--mut)}
+nav button[aria-current=page]{color:var(--ink);box-shadow:inset 0 -2px var(--amber)}
+nav button:hover{color:var(--ink);background:var(--raise)}
+.estado{margin-left:auto;display:flex;align-items:center;gap:18px;padding:0 16px;color:var(--mut);font-size:12px}
+.estado b{color:var(--ink);font-weight:600}
+.led{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.led.ok{background:var(--ok)}.led.off{background:#7c8a83;box-shadow:inset 0 0 0 1px #aab}
+main{min-height:0;display:grid;grid-template-columns:330px 1fr 360px;grid-template-rows:1fr 150px}
+.vista[hidden]{display:none!important}
+section{min-height:0;min-width:0}
+.titulo{display:flex;align-items:baseline;justify-content:space-between;padding:12px 14px 8px;border-bottom:1px solid var(--line)}
+.titulo h2{margin:0;font-size:12px;font-weight:650;letter-spacing:.02em;color:var(--ink)}
+.titulo small{color:var(--dim)}
+#cola{border-right:1px solid var(--line);grid-row:1/3;display:flex;flex-direction:column;background:var(--panel)}
+.filtros{display:flex;gap:4px;padding:8px 10px;border-bottom:1px solid var(--line)}
+.filtros button{background:none;border:1px solid var(--line);border-radius:3px;padding:3px 8px;color:var(--mut);font-size:12px}
+.filtros button[aria-pressed=true]{border-color:var(--amber);color:var(--ink)}
+ol.lista{list-style:none;margin:0;padding:0;overflow:auto;flex:1}
+ol.lista li button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:34px 1fr auto;gap:2px 10px;padding:9px 12px;border-bottom:1px solid #1b2a24;cursor:pointer}
+ol.lista li button:hover{background:var(--raise)}
+ol.lista li button[aria-current=true]{background:#21302a;box-shadow:inset 2px 0 var(--amber)}
+.pri{grid-row:1/3;font:600 15px/1 "Cascadia Mono",Consolas,monospace;align-self:center;text-align:center;padding:6px 0;border:1px solid var(--line);border-radius:3px}
+.pri.Alta{color:var(--amber);border-color:#f0a23b66}.pri.Media{color:var(--ink)}.pri.Baja{color:var(--dim)}
+.li-t{font-weight:600}.li-s{color:var(--mut);font-size:12px}
+.li-c{grid-column:3;grid-row:1/3;align-self:center;font-size:11px;color:var(--mut);text-align:right}
+.li-c i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:5px}
+#mapa{position:relative;background:#0a110e;grid-column:2;grid-row:1}
+#mapa svg{width:100%;height:100%;display:block}
+.distrito{fill:#1d2c26;stroke:#3a5248;stroke-width:.7}
+.distrito:hover{stroke:#9fb8ac}
+.punto{stroke:#0a110e;stroke-width:1.6;cursor:pointer}
+.punto.n2{fill:var(--n2)}.punto.n3{fill:var(--n3)}.punto.n4{fill:var(--n4)}
+.punto.activo{stroke:#fff;stroke-width:2.4}
+.punto:focus-visible{outline:none;stroke:var(--amber);stroke-width:3}
+.leyenda{position:absolute;left:12px;bottom:12px;background:#0d1512e6;border:1px solid var(--line);padding:8px 10px;font-size:11.5px;color:var(--mut);display:grid;gap:4px}
+.leyenda i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.rampa{display:inline-block;width:80px;height:8px;margin:0 6px;vertical-align:0;background:linear-gradient(90deg,#1d2c26,#6b3a24)}
+.sello{position:absolute;right:12px;top:12px;max-width:310px;background:#0d1512e6;border:1px solid #f0a23b55;padding:8px 10px;font-size:11.5px;color:var(--mut)}
+.sello b{color:var(--amber);font-weight:600}
+#detalle{grid-column:3;border-left:1px solid var(--line);grid-row:1/3;background:var(--panel);overflow:auto}
+.ficha{padding:14px}
+.ficha h3{margin:0 0 2px;font-size:17px;font-weight:600}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:14px 0;font-size:12.5px}
+.kv dt{color:var(--dim)}.kv dd{margin:0}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);margin:12px 0}
+.tres div{padding:8px 10px;border-right:1px solid var(--line)}.tres div:last-child{border:0}
+.tres small{display:block;color:var(--dim);font-size:11px}
+.tres b{font-weight:600}
+.acciones{display:flex;gap:6px;flex-wrap:wrap}
+.btn{background:var(--raise);border:1px solid var(--line);border-radius:3px;padding:7px 11px}
+.btn:hover{border-color:#3f574d}
+.btn.pri-a{background:var(--amber);border-color:var(--amber);color:#1b1104;font-weight:650}
+.nota{color:var(--dim);font-size:11.5px;margin-top:12px}
+.comparador{position:relative;aspect-ratio:1;overflow:hidden;border:1px solid var(--line);margin-top:12px;--corte:50%}
+.comparador img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.comparador .despues{position:absolute;inset:0}
+.comparador::after{content:"";position:absolute;top:0;bottom:0;left:var(--corte);width:2px;background:var(--amber);pointer-events:none}
+.comparador input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.comparador .etq{position:absolute;top:8px;background:#0d1512d9;padding:2px 6px;font-size:11px}
+.etq.izq{left:8px}.etq.der{right:8px}
+#ritmo{grid-column:2;border-top:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column}
+#ritmo svg{flex:1;width:100%;min-height:0}
+.barra{fill:#3a5248}.barra:hover{fill:var(--amber)}
+.eje{fill:var(--dim);font-size:10.5px}
+/* vista tabla */
+.tabla-wrap{grid-column:1/-1;grid-row:1/3;overflow:auto;padding:0 0 20px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{position:sticky;top:0;background:var(--panel);text-align:left;font-weight:600;color:var(--mut);padding:8px 12px;border-bottom:1px solid var(--line)}
+td{padding:7px 12px;border-bottom:1px solid #1b2a24}
+tr:hover td{background:var(--raise)}
+.verif{grid-column:1/-1;grid-row:1/3;display:grid;grid-template-columns:minmax(0,1fr) 360px;min-height:0}
+.verif .comparador{margin:16px;border-color:#2c4038;max-height:calc(100vh - 80px);justify-self:center;height:calc(100vh - 80px);aspect-ratio:1;width:auto}
+@media(max-width:1100px){main{grid-template-columns:280px 1fr}#detalle{display:none}}
+@media(max-width:760px){
+  body{grid-template-rows:auto auto 1fr}
+  header{flex-wrap:wrap}.estado{display:none}nav{overflow:auto;width:100%;border-top:1px solid var(--line)}
+  main{grid-template-columns:1fr;grid-template-rows:56vh auto auto}#mapa,#cola,#detalle,#ritmo{grid-column:1!important}#cola ol.lista{flex:none;max-height:60vh}.tres{grid-template-columns:1fr}.tres div{border-right:0;border-bottom:1px solid var(--line)}
+  #mapa{grid-row:1}#cola{grid-row:2;max-height:none}#ritmo{display:none}#detalle{display:block;grid-row:3;border:0}
+  .verif{grid-template-columns:1fr}.verif .comparador{height:auto;width:calc(100% - 32px)}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="marca"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1 L14 4.5 V11.5 L8 15 L2 11.5 V4.5Z" fill="none" stroke="#f0a23b" stroke-width="1.4"/><circle cx="8" cy="8" r="2" fill="#f0a23b"/></svg>Cobertura Central</div>
+  <nav aria-label="Módulos">
+    <button data-v="monitoreo" aria-current="page">Monitoreo</button>
+    <button data-v="alertas">Alertas</button>
+    <button data-v="verificacion">Verificación</button>
+    <button data-v="seguimiento" disabled title="Se construye en la Fase 3">Seguimiento</button>
+    <button data-v="analisis" disabled title="Se construye en la Fase 3">Análisis</button>
+  </nav>
+  <div class="estado">
+    <span><i class="led ok"></i>Fuente GFW: <b class="mono">v20261210</b> verificada 10 dic 2026</span>
+    <span><i class="led off"></i>Sincronización automática: <b>no configurada</b></span>
+  </div>
+</header>
+<main>
+  <!-- MONITOREO -->
+  <section id="cola" class="vista" data-vista="monitoreo">
+    <div class="titulo"><h2>Cola de alertas</h2><small id="n-cola"></small></div>
+    <div class="filtros" role="group" aria-label="Filtrar por prioridad">
+      <button aria-pressed="true" data-f="">Todas</button><button aria-pressed="false" data-f="Alta">Alta</button><button aria-pressed="false" data-f="Media">Media</button><button aria-pressed="false" data-f="Baja">Baja</button>
+    </div>
+    <ol class="lista" id="lista"></ol>
+  </section>
+  <section id="mapa" class="vista" data-vista="monitoreo" aria-label="Mapa de alertas">
+    <svg id="svg" role="group" aria-label="Distritos y alertas revisadas"></svg>
+    <div class="sello"><b>Piloto histórico · 1 feb – 30 abr 2026.</b> No hay detecciones nuevas porque la sincronización periódica aún no está activa.</div>
+    <div class="leyenda">
+      <span>Confianza satelital: <i style="background:var(--n2)"></i>Nominal <i style="background:var(--n3);margin-left:8px"></i>Alta <i style="background:var(--n4);margin-left:8px"></i>Máxima</span>
+      <span>Ha con alerta por distrito: menos<i class="rampa"></i>más</span>
+    </div>
+  </section>
+  <section id="detalle" class="vista" data-vista="monitoreo" aria-live="polite"></section>
+  <section id="ritmo" class="vista" data-vista="monitoreo">
+    <div class="titulo"><h2>Alertas revisadas por semana de detección</h2><small>58 alertas · no es el total regional</small></div>
+    <svg id="hist" role="img"></svg>
+  </section>
+  <!-- ALERTAS -->
+  <section class="vista tabla-wrap" data-vista="alertas" hidden>
+    <table><thead><tr><th>Caso</th><th>Prioridad</th><th>Distrito</th><th>Provincia</th><th>Detección</th><th>Confianza satelital</th><th>Verificación</th><th>Origen</th><th>Coordenadas</th></tr></thead><tbody id="tbody"></tbody></table>
+  </section>
+  <!-- VERIFICACIÓN -->
+  <section class="vista verif" data-vista="verificacion" hidden>
+    <div class="comparador" id="comp-grande"></div>
+    <div id="ficha-verif" style="border-left:1px solid var(--line);background:var(--panel);overflow:auto"></div>
+  </section>
+</main>
+<script src="datos.js"></script><script src="rcp06.js"></script><script src="comun.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const color={2:'#3d9fd6',3:'#de7a22',4:'#e2408a'};
+let filtro='',activo=ALERTAS[0].caso;
+function ficha(a,conComparador=true){
+  const escena=a.before&&a.after;
+  return `<div class="ficha"><small class="mono" style="color:var(--dim)">${a.caso} · ${a.origen}</small>
+  <h3>${a.district}, ${a.province}</h3>
+  <div class="tres"><div><small>Confianza satelital</small><b>${NIVEL[a.level]}</b></div><div><small>Prioridad operativa</small><b>${a.prioridad} · ${banda(a.prioridad)}</b></div><div><small>Verificación</small><b>${a.result}</b></div></div>
+  <dl class="kv"><dt>Detección</dt><dd>${fecha(a.date)}</dd><dt>Coordenadas</dt><dd class="mono">${a.lat.toFixed(5)}, ${a.lon.toFixed(5)}</dd>
+  ${escena?`<dt>Imagen antes</dt><dd>${fecha(a.before.date)} <span class="mono" style="color:var(--dim)">${a.before.scene||''}</span></dd><dt>Imagen después</dt><dd>${fecha(a.after.date)} <span class="mono" style="color:var(--dim)">${a.after.scene||''}</span></dd>`:''}
+  <dt>Observación</dt><dd>${a.notes||'—'}</dd></dl>
+  ${conComparador&&a.caso==='RC-P06'?'<div class="comparador" id="comp"></div>':''}
+  <div class="acciones" style="margin-top:12px"><button class="btn pri-a" data-ir="verificacion">Verificar</button><button class="btn">Marcar revisada</button><button class="btn">Abrir caso</button></div>
+  <p class="nota">Prioridad = 60 % confianza satelital + 40 % presión del distrito. Criterio provisional: falta tamaño del grupo y cercanía a áreas protegidas.</p></div>`;
+}
+function render(){
+  const visibles=ALERTAS.filter(a=>!filtro||banda(a.prioridad)===filtro);
+  $('#n-cola').textContent=visibles.length+' de '+ALERTAS.length;
+  $('#lista').innerHTML=visibles.map(a=>`<li><button aria-current="${a.caso===activo}" data-c="${a.caso}"><span class="pri ${banda(a.prioridad)}">${a.prioridad}</span><span class="li-t">${a.district}</span><span class="li-c">${NIVEL[a.level]}<i style="background:${color[a.level]}"></i><br>${a.result==='Pendiente'?'':a.result.replace(' visible','')}</span><span class="li-s">${fecha(a.date)} · ${a.caso}</span></button></li>`).join('');
+  const a=ALERTAS.find(x=>x.caso===activo);
+  $('#detalle').innerHTML=ficha(a);
+  if($('#comp'))comparador($('#comp'));
+  dibujarMapa($('#svg'),{activo,radio:x=>x.level===4?7:x.level===3?5.5:4.2,
+    colorDistrito:d=>`color-mix(in oklch,#1d2c26,#6b3a24 ${Math.round(100*Math.sqrt(d.area/maxHa))}%)`,
+    alSeleccionar:x=>{activo=x.caso;render();}});
+}
+function histograma(){
+  const svg=$('#hist'),r=svg.getBoundingClientRect(),W=r.width,H=r.height,ini=Date.UTC(2026,1,1),sem=7*864e5,n=13;
+  const c=Array(n).fill(0);ALERTAS.forEach(a=>{const i=Math.floor((Date.parse(a.date)-ini)/sem);if(i>=0&&i<n)c[i]++;});
+  if(W<100||H<40)return;const m=Math.max(...c),bw=(W-40)/n;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('aria-label','Alertas revisadas por semana: '+c.join(', '));
+  svg.innerHTML=c.map((v,i)=>{const h=(H-30)*v/m;return `<rect class="barra" x="${20+i*bw+2}" y="${H-18-h}" width="${bw-4}" height="${h}" rx="2"><title>Semana del ${fecha(new Date(ini+i*sem).toISOString().slice(0,10))}: ${v} alertas</title></rect>`+(i%2?'':`<text class="eje" x="${20+i*bw+2}" y="${H-4}">${fecha(new Date(ini+i*sem).toISOString().slice(0,10)).replace(' 2026','')}</text>`)}).join('');
+}
+function tabla(){
+  $('#tbody').innerHTML=ALERTAS.map(a=>`<tr><td class="mono">${a.caso}</td><td><span class="pri ${banda(a.prioridad)}" style="display:inline-block;min-width:34px;padding:2px">${a.prioridad}</span></td><td>${a.district}</td><td>${a.province}</td><td>${fecha(a.date)}</td><td>${NIVEL[a.level]}</td><td>${a.result}</td><td>${a.origen}</td><td class="mono">${a.lat.toFixed(4)}, ${a.lon.toFixed(4)}</td></tr>`).join('');
+}
+function ir(v){
+  document.querySelectorAll('nav button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  document.querySelectorAll('.vista').forEach(s=>s.hidden=s.dataset.vista!==v);
+  if(v==='monitoreo'){render();histograma();}
+  if(v==='alertas')tabla();
+  if(v==='verificacion'){comparador($('#comp-grande'));$('#ficha-verif').innerHTML=ficha(ALERTAS.find(a=>a.caso==='RC-P06'),false);}
+}
+document.addEventListener('click',e=>{
+  const n=e.target.closest('nav button');if(n&&!n.disabled)ir(n.dataset.v);
+  const f=e.target.closest('.filtros button');if(f){filtro=f.dataset.f;document.querySelectorAll('.filtros button').forEach(b=>b.setAttribute('aria-pressed',b===f));render();}
+  const c=e.target.closest('[data-c]');if(c){activo=c.dataset.c;render();}
+  const g=e.target.closest('[data-ir]');if(g)ir(g.dataset.ir);
+});
+addEventListener('resize',()=>{if(!$('#mapa').hidden){render();histograma();}});
+ir('monitoreo');
+</script>
+</body>
+</html>

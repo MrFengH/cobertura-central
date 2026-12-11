@@ -1,9 +1,54 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-tema="claro">
 <head>
 <meta charset="utf-8">
-<title>Cobertura Central · Monitoreo forestal</title>
-<meta http-equiv="refresh" content="0; url=Deforestacion_Provincias_Centrales.html">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cobertura Central · Alerta temprana de pérdida forestal</title>
+<meta name="description" content="Sistema de alerta temprana de pérdida de bosque para Veraguas, Coclé, Herrera y Los Santos (Panamá), con datos de Global Forest Watch y Sentinel-2.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1 14 4.5v7L8 15 2 11.5v-7Z' fill='%230f6b5c'/%3E%3Ccircle cx='8' cy='8' r='2.2' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="vendor/leaflet/MarkerCluster.css">
+<link rel="stylesheet" href="css/app.css">
+<script src="vendor/leaflet/leaflet.js" defer></script>
+<script src="vendor/leaflet/leaflet.markercluster.js" defer></script>
+<script type="module" src="js/app.js"></script>
 </head>
-<body><p><a href="Deforestacion_Provincias_Centrales.html">Abrir el panel de Cobertura Central</a></p></body>
+<body>
+<a class="saltar" href="#vista">Ir al contenido</a>
+<header class="barra">
+  <a class="marca" href="#/monitoreo" aria-label="Cobertura Central, inicio">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1 14 4.5v7L8 15 2 11.5v-7Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="2.2" fill="currentColor"/></svg>
+    <span>Cobertura Central</span>
+  </a>
+  <nav class="nav" aria-label="Módulos">
+    <a href="#/monitoreo" data-v="monitoreo">Monitoreo</a>
+    <a href="#/alertas" data-v="alertas">Alertas <span class="cuenta" id="n-nuevas" hidden></span></a>
+    <a href="#/verificacion" data-v="verificacion">Verificación</a>
+    <a href="#/seguimiento" data-v="seguimiento">Seguimiento</a>
+    <a href="#/analisis" data-v="analisis">Análisis</a>
+  </nav>
+  <div class="herramientas">
+    <div class="segmento" role="group" aria-label="Datos">
+      <button type="button" data-modo="actual" aria-pressed="true">Actual</button>
+      <button type="button" data-modo="piloto" aria-pressed="false">Piloto 2026</button>
+    </div>
+    <div class="ancla">
+      <button type="button" class="estado" id="estado" aria-expanded="false" aria-controls="estado-panel"><i aria-hidden="true"></i><span id="estado-texto">Cargando…</span></button>
+      <div class="popover" id="estado-panel" hidden></div>
+    </div>
+    <div class="ancla">
+      <button type="button" class="icono" id="btn-notif" aria-expanded="false" aria-controls="notif" aria-label="Notificaciones">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5a5 5 0 0 0-5 5v3.2L3.6 13.5h12.8L15 10.7V7.5a5 5 0 0 0-5-5Zm-2 13a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <span class="cuenta" id="n-notif" hidden></span>
+      </button>
+      <div class="popover notif" id="notif" hidden><h3>Notificaciones</h3><ul id="notif-lista"></ul></div>
+    </div>
+    <button type="button" class="icono" id="tema" aria-label="Usar tema oscuro" aria-pressed="false">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 12.5A6 6 0 0 1 7.5 4.5a6 6 0 1 0 8 8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</header>
+<main id="vista" tabindex="-1"><div class="cargando">Cargando datos de monitoreo…</div></main>
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+</body>
 </html>

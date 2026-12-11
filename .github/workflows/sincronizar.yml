@@ -1,0 +1,57 @@
+name: Sincronizar alertas
+
+on:
+  schedule:
+    - cron: '0 11 * * *'   # todos los días, 06:00 hora de Panamá
+  workflow_dispatch:
+    inputs:
+      forzar:
+        description: 'Volver a procesar aunque GFW no haya publicado una versión nueva'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write   # publicar data/ y evidencias/
+  issues: write     # notificaciones y lectura de casos
+
+concurrency:
+  group: sincronizacion
+  cancel-in-progress: false
+
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: sync/requirements.txt
+      - run: pip install -r sync/requirements.txt
+      - name: Pruebas del motor
+        run: python sync/test_sincronizacion.py
+      - name: Sincronizar con GFW y Sentinel-2
+        id: sync
+        continue-on-error: true   # si falla, igual se publica el registro del fallo; la base válida no se toca
+        run: python sync/sincronizar.py ${{ inputs.forzar && '--forzar' || '' }}
+      - name: Notificaciones
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python sync/github.py notificar
+      - name: Estado de los casos
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python sync/github.py casos
+      - name: Publicar datos
+        run: |
+          git config user.name "cobertura-central-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data evidencias
+          if git diff --cached --quiet; then echo "Sin cambios que publicar"; exit 0; fi
+          git commit -m "Sincronización $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push
+      - name: Marcar la ejecución como fallida si la sincronización falló
+        if: steps.sync.outcome == 'failure'
+        run: exit 1

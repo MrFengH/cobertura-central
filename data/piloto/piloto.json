@@ -1,0 +1,1291 @@
+{
+ "descripcion": "Piloto histórico Cobertura Central: corte 1 feb – 30 abr 2026. Datos congelados; no se modifican en las sincronizaciones.",
+ "periodo": {
+  "desde": "2026-02-01",
+  "hasta": "2026-04-30"
+ },
+ "confianza_minima_ranking": 3,
+ "metodo": "Corte histórico del 1 de febrero al 30 de abril de 2026. Se analizaron 308 teselas de Global Forest Watch (versión v20261210, zoom 12), con confianza alta o máxima y cobertura arbórea de 2010 igual o superior al 30 %. Se asignaron las celdas por su centro a 32 distritos de geoBoundaries (base STRI 2012, CC BY 4.0). La superficie es la representada por las celdas remuestreadas y sirve para priorizar revisiones. Los puntos del mapa son ocho casos dirigidos para revisión visual. Imágenes Sentinel-2 L2A de Copernicus, recortadas para el piloto (2026).",
+ "alertas_piloto": [
+  {
+   "district": "Penonomé",
+   "province": "Coclé",
+   "lat": 8.711189,
+   "lon": -80.307484,
+   "date": "2026-03-11",
+   "level": 4,
+   "id": "-80.307484:8.711189:2026-03-11",
+   "origin": "Global Forest Watch · Integrated Disturbance Alerts · v20261210",
+   "simulated": false
+  },
+  {
+   "district": "Calobre",
+   "province": "Veraguas",
+   "lat": 8.429414,
+   "lon": -80.880833,
+   "date": "2026-03-17",
+   "level": 3,
+   "id": "-80.880833:8.429414:2026-03-17",
+   "origin": "Global Forest Watch · Integrated Disturbance Alerts · v20261210",
+   "simulated": false
+  },
+  {
+   "district": "Antón",
+   "province": "Coclé",
+   "lat": 8.350615,
+   "lon": -80.229893,
+   "date": "2026-03-03",
+   "level": 3,
+   "id": "-80.229893:8.350615:2026-03-03",
+   "origin": "Global Forest Watch · Integrated Disturbance Alerts · v20261210",
+   "simulated": false
+  },
+  {
+   "district": "Santa María",
+   "province": "Herrera",
+   "lat": 8.091692,
+   "lon": -80.604458,
+   "date": "2026-03-26",
+   "level": 3,
+   "id": "-80.604458:8.091692:2026-03-26",
+   "origin": "Global Forest Watch · Integrated Disturbance Alerts · v20261210",
+   "simulated": false
+  },
+  {
+   "district": "Tonosí",
+   "province": "Los Santos",
+   "lat": 7.333354,
+   "lon": -80.641193,
+   "date": "2026-04-01",
+   "level": 3,
+   "id": "-80.641193:7.333354:2026-04-01",
+   "origin": "Global Forest Watch · Integrated Disturbance Alerts · v20261210",
+   "simulated": false
+  },
+  {
+   "district": "Mariato",
+   "province": "Veraguas",
+   "lat": 7.321776,
+   "lon": -80.859547,
+   "date": "2026-04-19",
+   "level": 3,
+   "id": "-80.859547:7.321776:2026-04-19",
+   "origin": "Global Forest Watch · Integrated Disturbance Alerts · v20261210",
+   "simulated": false
+  },
+  {
+   "district": "Parita",
+   "province": "Herrera",
+   "lat": 8.082854,
+   "lon": -80.527897,
+   "date": "2026-03-02",
+   "level": 3,
+   "id": "-80.527897:8.082854:2026-03-02",
+   "origin": "Global Forest Watch · Integrated Disturbance Alerts · v20261210",
+   "simulated": false
+  },
+  {
+   "district": "Macaracas",
+   "province": "Los Santos",
+   "lat": 7.611466,
+   "lon": -80.577335,
+   "date": "2026-03-12",
+   "level": 3,
+   "id": "-80.577335:7.611466:2026-03-12",
+   "origin": "Global Forest Watch · Integrated Disturbance Alerts · v20261210",
+   "simulated": false
+  }
+ ],
+ "casos_dirigidos": [
+  {
+   "id": "RC-P06",
+   "alert": {
+    "district": "Penonomé",
+    "province": "Coclé",
+    "lat": 8.711189,
+    "lon": -80.307484,
+    "date": "2026-03-11",
+    "level": 4,
+    "id": "-80.307484:8.711189:2026-03-11",
+    "origin": "Global Forest Watch · Integrated Disturbance Alerts · v20261210",
+    "simulated": false
+   },
+   "result": "Cambio visible",
+   "decision": "Coordinar evaluación de campo",
+   "notes": "En el recorte del 10 de febrero el punto se ubica dentro de una zona de tono verde oscuro. El 17 de marzo se observa una abertura parda definida que alcanza el punto, rodeada de vegetación verde. El par permite documentar un cambio visible.",
+   "next": "Asignar el caso al equipo, comparar una escena adicional y evaluar la viabilidad de una visita autorizada.",
+   "before": {
+    "scene": "S2B_17PNK_20260210_0_L2A",
+    "date": "2026-02-10",
+    "clear": 99,
+    "center_clear": 100,
+    "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_17PNK_20260210_0_L2A",
+    "file": "RC-P06_before.jpg",
+    "imagen": "data/piloto/img/RC-P06_before.jpg"
+   },
+   "after": {
+    "scene": "S2C_17PNK_20260317_0_L2A",
+    "date": "2026-03-17",
+    "clear": 100,
+    "center_clear": 100,
+    "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_17PNK_20260317_0_L2A",
+    "file": "RC-P06_after.jpg",
+    "imagen": "data/piloto/img/RC-P06_after.jpg"
+   }
+  },
+  {
+   "id": "RC-P01",
+   "alert": {
+    "district": "Calobre",
+    "province": "Veraguas",
+    "lat": 8.429414,
+    "lon": -80.880833,
+    "date": "2026-03-17",
+    "level": 3,
+    "id": "-80.880833:8.429414:2026-03-17",
+    "origin": "Global Forest Watch · Integrated Disturbance Alerts · v20261210",
+    "simulated": false
+   },
+   "result": "Cambio visible",
+   "decision": "Continuar monitoreo",
+   "notes": "El centro y su entorno inmediato pierden parte de la tonalidad verde y muestran una superficie más parda en el recorte posterior.",
+   "next": "Comparar una escena adicional y delimitar visualmente el cambio.",
+   "before": {
+    "scene": "S2B_17PNK_20260312_0_L2A",
+    "date": "2026-03-12",
+    "clear": 100,
+    "center_clear": 100,
+    "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_17PNK_20260312_0_L2A",
+    "file": "RC-P01_before.jpg",
+    "imagen": "data/piloto/img/RC-P01_before.jpg"
+   },
+   "after": {
+    "scene": "S2C_17PNK_20260327_0_L2A",
+    "date": "2026-03-27",
+    "clear": 100,
+    "center_clear": 100,
+    "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_17PNK_20260327_0_L2A",
+    "file": "RC-P01_after.jpg",
+    "imagen": "data/piloto/img/RC-P01_after.jpg"
+   }
+  },
+  {
+   "id": "RC-P02",
+   "alert": {
+    "district": "Antón",
+    "province": "Coclé",
+    "lat": 8.350615,
+    "lon": -80.229893,
+    "date": "2026-03-03",
+    "level": 3,
+    "id": "-80.229893:8.350615:2026-03-03",
+    "origin": "Global Forest Watch · Integrated Disturbance Alerts · v20261210",
+    "simulated": false
+   },
+   "result": "Sin cambio visible",
+   "decision": "Continuar monitoreo",
+   "notes": "En ambos recortes se observa una superficie previamente abierta. Cambia el brillo, pero los bordes principales del área son similares.",
+   "next": "Revisar otra escena con iluminación comparable.",
+   "before": {
+    "scene": "S2B_17PNK_20260302_0_L2A",
+    "date": "2026-03-02",
+    "clear": 100,
+    "center_clear": 100,
+    "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_17PNK_20260302_0_L2A",
+    "file": "RC-P02_before.jpg",
+    "imagen": "data/piloto/img/RC-P02_before.jpg"
+   },
+   "after": {
+    "scene": "S2C_17PNK_20260304_0_L2A",
+    "date": "2026-03-04",
+    "clear": 100,
+    "center_clear": 100,
+    "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_17PNK_20260304_0_L2A",
+    "file": "RC-P02_after.jpg",
+    "imagen": "data/piloto/img/RC-P02_after.jpg"
+   }
+  },
+  {
+   "id": "RC-P03",
+   "alert": {
+    "district": "Santa María",
+    "province": "Herrera",
+    "lat": 8.091692,
+    "lon": -80.604458,
+    "date": "2026-03-26",
+    "level": 3,
+    "id": "-80.604458:8.091692:2026-03-26",
+    "origin": "Global Forest Watch · Integrated Disturbance Alerts · v20261210",
+    "simulated": false
+   },
+   "result": "Cambio visible",
+   "decision": "Continuar monitoreo",
+   "notes": "Alrededor del punto disminuye la tonalidad verde y se extiende un patrón pardo en la imagen posterior. Hay sombra en la esquina inferior izquierda del recorte posterior.",
+   "next": "Revisar una escena adicional sin sombra en el entorno.",
+   "before": {
+    "scene": "S2C_17NNJ_20260307_0_L2A",
+    "date": "2026-03-07",
+    "clear": 100,
+    "center_clear": 100,
+    "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_17NNJ_20260307_0_L2A",
+    "file": "RC-P03_before.jpg",
+    "imagen": "data/piloto/img/RC-P03_before.jpg"
+   },
+   "after": {
+    "scene": "S2C_17PNK_20260416_1_L2A",
+    "date": "2026-04-16",
+    "clear": 91,
+    "center_clear": 100,
+    "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_17PNK_20260416_1_L2A",
+    "file": "RC-P03_after.jpg",
+    "imagen": "data/piloto/img/RC-P03_after.jpg"
+   }
+  },
+  {
+   "id": "RC-P04",
+   "alert": {
+    "district": "Tonosí",
+    "province": "Los Santos",
+    "lat": 7.333354,
+    "lon": -80.641193,
+    "date": "2026-04-01",
+    "level": 3,
+    "id": "-80.641193:7.333354:2026-04-01",
+    "origin": "Global Forest Watch · Integrated Disturbance Alerts · v20261210",
+    "simulated": false
+   },
+   "result": "Sin cambio visible",
+   "decision": "Continuar monitoreo",
+   "notes": "Los parches abiertos y las franjas verdes mantienen una configuración similar. En los dos recortes elegidos no se distingue una nueva apertura clara en el punto.",
+   "next": "Consultar una escena adicional y ampliar el entorno de observación.",
+   "before": {
+    "scene": "S2B_17NNJ_20260322_0_L2A",
+    "date": "2026-03-22",
+    "clear": 100,
+    "center_clear": 100,
+    "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_17NNJ_20260322_0_L2A",
+    "file": "RC-P04_before.jpg",
+    "imagen": "data/piloto/img/RC-P04_before.jpg"
+   },
+   "after": {
+    "scene": "S2A_17NNJ_20260428_1_L2A",
+    "date": "2026-04-28",
+    "clear": 100,
+    "center_clear": 100,
+    "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_17NNJ_20260428_1_L2A",
+    "file": "RC-P04_after.jpg",
+    "imagen": "data/piloto/img/RC-P04_after.jpg"
+   }
+  },
+  {
+   "id": "RC-P05",
+   "alert": {
+    "district": "Mariato",
+    "province": "Veraguas",
+    "lat": 7.321776,
+    "lon": -80.859547,
+    "date": "2026-04-19",
+    "level": 3,
+    "id": "-80.859547:7.321776:2026-04-19",
+    "origin": "Global Forest Watch · Integrated Disturbance Alerts · v20261210",
+    "simulated": false
+   },
+   "result": "Cambio visible",
+   "decision": "Continuar monitoreo",
+   "notes": "Al norte y al oeste del punto se amplían las superficies pardas contiguas entre los dos recortes.",
+   "next": "Revisar persistencia del patrón en la siguiente imagen despejada.",
+   "before": {
+    "scene": "S2B_17NNJ_20260322_0_L2A",
+    "date": "2026-03-22",
+    "clear": 100,
+    "center_clear": 100,
+    "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_17NNJ_20260322_0_L2A",
+    "file": "RC-P05_before.jpg",
+    "imagen": "data/piloto/img/RC-P05_before.jpg"
+   },
+   "after": {
+    "scene": "S2A_17NNJ_20260428_1_L2A",
+    "date": "2026-04-28",
+    "clear": 100,
+    "center_clear": 100,
+    "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_17NNJ_20260428_1_L2A",
+    "file": "RC-P05_after.jpg",
+    "imagen": "data/piloto/img/RC-P05_after.jpg"
+   }
+  },
+  {
+   "id": "RC-P07",
+   "alert": {
+    "district": "Parita",
+    "province": "Herrera",
+    "lat": 8.082854,
+    "lon": -80.527897,
+    "date": "2026-03-02",
+    "level": 3,
+    "id": "-80.527897:8.082854:2026-03-02",
+    "origin": "Global Forest Watch · Integrated Disturbance Alerts · v20261210",
+    "simulated": false
+   },
+   "result": "Cambio visible",
+   "decision": "Continuar monitoreo",
+   "notes": "La superficie central pasa de una apariencia verde y parda a un predominio de tonos anaranjados. La diferencia de color puede relacionarse con varias clases de perturbación.",
+   "next": "Comparar otra fecha y revisar el contexto de uso del suelo.",
+   "before": {
+    "scene": "S2B_17NNJ_20260131_0_L2A",
+    "date": "2026-01-31",
+    "clear": 100,
+    "center_clear": 100,
+    "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_17NNJ_20260131_0_L2A",
+    "file": "RC-P07_before.jpg",
+    "imagen": "data/piloto/img/RC-P07_before.jpg"
+   },
+   "after": {
+    "scene": "S2C_17NNJ_20260307_0_L2A",
+    "date": "2026-03-07",
+    "clear": 100,
+    "center_clear": 100,
+    "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_17NNJ_20260307_0_L2A",
+    "file": "RC-P07_after.jpg",
+    "imagen": "data/piloto/img/RC-P07_after.jpg"
+   }
+  },
+  {
+   "id": "RC-P08",
+   "alert": {
+    "district": "Macaracas",
+    "province": "Los Santos",
+    "lat": 7.611466,
+    "lon": -80.577335,
+    "date": "2026-03-12",
+    "level": 3,
+    "id": "-80.577335:7.611466:2026-03-12",
+    "origin": "Global Forest Watch · Integrated Disturbance Alerts · v20261210",
+    "simulated": false
+   },
+   "result": "Cambio visible",
+   "decision": "Continuar monitoreo",
+   "notes": "En la imagen posterior aparecen parches pardos más extensos cerca del punto, con formas distinguibles respecto del recorte anterior.",
+   "next": "Revisar persistencia en una tercera escena y registrar la extensión visual.",
+   "before": {
+    "scene": "S2B_17NNJ_20260131_0_L2A",
+    "date": "2026-01-31",
+    "clear": 100,
+    "center_clear": 100,
+    "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_17NNJ_20260131_0_L2A",
+    "file": "RC-P08_before.jpg",
+    "imagen": "data/piloto/img/RC-P08_before.jpg"
+   },
+   "after": {
+    "scene": "S2B_17NNJ_20260322_0_L2A",
+    "date": "2026-03-22",
+    "clear": 100,
+    "center_clear": 100,
+    "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_17NNJ_20260322_0_L2A",
+    "file": "RC-P08_after.jpg",
+    "imagen": "data/piloto/img/RC-P08_after.jpg"
+   }
+  }
+ ],
+ "muestra_aleatoria": [
+  {
+   "id": "RC-G01",
+   "alert": {
+    "district": "Soná",
+    "province": "Veraguas",
+    "lat": 7.862233,
+    "lon": -81.452707,
+    "date": "2026-02-06",
+    "level": 3,
+    "id": "-81.452707:7.862233:2026-02-06",
+    "origin": "Global Forest Watch · Alertas integradas (Earth Engine) · muestra aleatoria",
+    "simulated": false
+   },
+   "result": "Cambio visible",
+   "before": "2025-12-27",
+   "after": "2026-02-10",
+   "notes": "Comparación Sentinel-2 del 2025-12-27 (antes) y del 2026-02-10 (después) en Earth Engine. Aparece una abertura parda o rojiza sobre el punto donde antes había vegetación."
+  },
+  {
+   "id": "RC-G02",
+   "alert": {
+    "district": "Soná",
+    "province": "Veraguas",
+    "lat": 7.806717,
+    "lon": -81.448395,
+    "date": "2026-02-14",
+    "level": 2,
+    "id": "-81.448395:7.806717:2026-02-14",
+    "origin": "Global Forest Watch · Alertas integradas (Earth Engine) · muestra aleatoria",
+    "simulated": false
+   },
+   "result": "Cambio visible",
+   "before": "2026-01-08",
+   "after": "2026-02-25",
+   "notes": "Comparación Sentinel-2 del 2026-01-08 (antes) y del 2026-02-25 (después) en Earth Engine. Aparece una abertura parda o rojiza sobre el punto donde antes había vegetación."
+  },
+  {
+   "id": "RC-G03",
+   "alert": {
+    "district": "Soná",
+    "province": "Veraguas",
+    "lat": 8.066509,
+    "lon": -81.371589,
+    "date": "2026-02-14",
+    "level": 2,
+    "id": "-81.371589:8.066509:2026-02-14",
+    "origin": "Global Forest Watch · Alertas integradas (Earth Engine) · muestra aleatoria",
+    "simulated": false
+   },
+   "result": "Sin cambio visible",
+   "before": "2026-01-08",
+   "after": "2026-03-02",
+   "notes": "Comparación Sentinel-2 del 2026-01-08 (antes) y del 2026-03-02 (después) en Earth Engine. El punto conserva la misma cobertura en las dos fechas."
+  },
+  {
+   "id": "RC-G04",
+   "alert": {
+    "district": "Las Palmas",
+    "province": "Veraguas",
+    "lat": 7.86897,
+    "lon": -81.529513,
+    "date": "2026-02-14",
+    "level": 2,
+    "id": "-81.529513:7.868970:2026-02-14",
+    "origin": "Global Forest Watch · Alertas integradas (Earth Engine) · muestra aleatoria",
+    "simulated": false
+   },
+   "result": "Sin cambio visible",
+   "before": "2026-01-08",
+   "after": "2026-02-25",
+   "notes": "Comparación Sentinel-2 del 2026-01-08 (antes) y del 2026-02-25 (después) en Earth Engine. El punto conserva la misma cobertura en las dos fechas."
+  },
+  {
+   "id": "RC-G05",
+   "alert": {
+    "district": "Mariato",
+    "province": "Veraguas",
+    "lat": 7.227573,
+    "lon": -80.892159,
+    "date": "2026-02-18",
+    "level": 2,
+    "id": "-80.892159:7.227573:2026-02-18",
+    "origin": "Global Forest Watch · Alertas integradas (Earth Engine) · muestra aleatoria",
+    "simulated": false
+   },
+   "result": "No evaluable",
+   "before": "2026-01-08",
+   "after": "",
+   "notes": "No se encontró un par de imágenes Sentinel-2 despejado sobre el punto después de la alerta."
+  },
+  {
+   "id": "RC-G06",
+   "alert": {
+    "district": "Mariato",
+    "province": "Veraguas",
+    "lat": 7.251019,
+    "lon": -80.826132,
+    "date": "2026-02-24",
+    "level": 2,
+    "id": "-80.826132:7.251019:2026-02-24",
+    "origin": "Global Forest Watch · Alertas integradas (Earth Engine) · muestra aleatoria",
+    "simulated": false
+   },
+   "result": "Sin cambio visible",
+   "before": "2026-01-21",
+   "after": "2026-02-25",
+   "notes": "Comparación Sentinel-2 del 2026-01-21 (antes) y del 2026-02-25 (después) en Earth Engine. El punto conserva la misma cobertura en las dos fechas."
+  },
+  {
+   "id": "RC-G07",
+   "alert": {
+    "district": "Soná",
+    "province": "Veraguas",
+    "lat": 7.845793,
+    "lon": -81.412283,
+    "date": "2026-03-02",
+    "level": 2,
+    "id": "-81.412283:7.845793:2026-03-02",
+    "origin": "Global Forest Watch · Alertas integradas (Earth Engine) · muestra aleatoria",
+    "simulated": false
+   },
+   "result": "Cambio visible",
+   "before": "2026-01-26",
+   "after": "2026-03-07",
+   "notes": "Comparación Sentinel-2 del 2026-01-26 (antes) y del 2026-03-07 (después) en Earth Engine. Aparece una abertura parda o rojiza sobre el punto donde antes había vegetación."
+  },
+  {
+   "id": "RC-G08",
+   "alert": {
+    "district": "Las Palmas",
+    "province": "Veraguas",
+    "lat": 7.960059,
+    "lon": -81.505259,
+    "date": "2026-03-02",
+    "level": 2,
+    "id": "-81.505259:7.960059:2026-03-02",
+    "origin": "Global Forest Watch · Alertas integradas (Earth Engine) · muestra aleatoria",
+    "simulated": false
+   },
+   "result": "Cambio visible",
+   "before": "2026-01-26",
+   "after": "2026-03-07",
+   "notes": "Comparación Sentinel-2 del 2026-01-26 (antes) y del 2026-03-07 (después) en Earth Engine. Aparece una abertura parda o rojiza sobre el punto donde antes había vegetación."
+  },
+  {
+   "id": "RC-G09",
+   "alert": {
+    "district": "Río de Jesús",
+    "province": "Veraguas",
+    "lat": 7.950627,
+    "lon": -81.221481,
+    "date": "2026-03-02",
+    "level": 2,
+    "id": "-81.221481:7.950627:2026-03-02",
+    "origin": "Global Forest Watch · Alertas integradas (Earth Engine) · muestra aleatoria",
+    "simulated": false
+   },
+   "result": "Sin cambio visible",
+   "before": "2026-01-26",
+   "after": "2026-03-07",
+   "notes": "Comparación Sentinel-2 del 2026-01-26 (antes) y del 2026-03-07 (después) en Earth Engine. El punto conserva la misma cobertura en las dos fechas."
+  },
+  {
+   "id": "RC-G10",
+   "alert": {
+    "district": "Soná",
+    "province": "Veraguas",
+    "lat": 7.836361,
+    "lon": -81.490167,
+    "date": "2026-03-02",
+    "level": 3,
+    "id": "-81.490167:7.836361:2026-03-02",
+    "origin": "Global Forest Watch · Alertas integradas (Earth Engine) · muestra aleatoria",
+    "simulated": false
+   },
+   "result": "Cambio visible",
+   "before": "2026-01-26",
+   "after": "2026-03-07",
+   "notes": "Comparación Sentinel-2 del 2026-01-26 (antes) y del 2026-03-07 (después) en Earth Engine. Aparece una abertura parda o rojiza sobre el punto donde antes había vegetación."
+  },
+  {
+   "id": "RC-G11",
+   "alert": {
+    "district": "Soná",
+    "province": "Veraguas",
+    "lat": 8.049531,
+    "lon": -81.25382,
+    "date": "2026-03-10",
+    "level": 3,
+    "id": "-81.253820:8.049531:2026-03-10",
+    "origin": "Global Forest Watch · Alertas integradas (Earth Engine) · muestra aleatoria",
+    "simulated": false
+   },
+   "result": "Cambio visible",
+   "before": "2026-02-05",
+   "after": "2026-03-12",
+   "notes": "Comparación Sentinel-2 del 2026-02-05 (antes) y del 2026-03-12 (después) en Earth Engine. Aparece una abertura parda o rojiza sobre el punto donde antes había vegetación."
+  },
+  {
+   "id": "RC-G12",
+   "alert": {
+    "district": "Soná",
+    "province": "Veraguas",
+    "lat": 7.875707,
+    "lon": -81.47238,
+    "date": "2026-03-10",
+    "level": 2,
+    "id": "-81.472380:7.875707:2026-03-10",
+    "origin": "Global Forest Watch · Alertas integradas (Earth Engine) · muestra aleatoria",
+    "simulated": false
+   },
+   "result": "Cambio visible",
+   "before": "2026-01-31",
+   "after": "2026-03-12",
+   "notes": "Comparación Sentinel-2 del 2026-01-31 (antes) y del 2026-03-12 (después) en Earth Engine. Aparece una abertura parda o rojiza sobre el punto donde antes había vegetación."
+  },
+  {
+   "id": "RC-G13",
+   "alert": {
+    "district": "Las Palmas",
+    "province": "Veraguas",
+    "lat": 8.126068,
+    "lon": -81.509301,
+    "date": "2026-03-10",
+    "level": 3,
+    "id": "-81.509301:8.126068:2026-03-10",
+    "origin": "Global Forest Watch · Alertas integradas (Earth Engine) · muestra aleatoria",
+    "simulated": false
+   },
+   "result": "Cambio visible",
+   "before": "2026-01-31",
+   "after": "2026-03-12",
+   "notes": "Comparación Sentinel-2 del 2026-01-31 (antes) y del 2026-03-12 (después) en Earth Engine. Aparece una abertura parda o rojiza sobre el punto donde antes había vegetación."
+  },
+  {
+   "id": "RC-G14",
+   "alert": {
+    "district": "Penonomé",
+    "province": "Coclé",
+    "lat": 8.596066,
+    "lon": -80.357212,
+    "date": "2026-02-15",
+    "level": 3,
+    "id": "-80.357212:8.596066:2026-02-15",
+    "origin": "Global Forest Watch · Alertas integradas (Earth Engine) · muestra aleatoria",
+    "simulated": false
+   },
+   "result": "Cambio visible",
+   "before": "2025-12-27",
+   "after": "2026-02-25",
+   "notes": "Comparación Sentinel-2 del 2025-12-27 (antes) y del 2026-02-25 (después) en Earth Engine. Aparece una abertura parda o rojiza sobre el punto donde antes había vegetación."
+  },
+  {
+   "id": "RC-G15",
+   "alert": {
+    "district": "Penonomé",
+    "province": "Coclé",
+    "lat": 8.863674,
+    "lon": -80.299809,
+    "date": "2026-03-11",
+    "level": 2,
+    "id": "-80.299809:8.863674:2026-03-11",
+    "origin": "Global Forest Watch · Alertas integradas (Earth Engine) · muestra aleatoria",
+    "simulated": false
+   },
+   "result": "No evaluable",
+   "before": "",
+   "after": "2026-04-21",
+   "notes": "No se encontró un par de imágenes Sentinel-2 despejado sobre el punto antes de la alerta."
+  },
+  {
+   "id": "RC-G16",
+   "alert": {
+    "district": "Antón",
+    "province": "Coclé",
+    "lat": 8.550252,
+    "lon": -80.179615,
+    "date": "2026-03-11",
+    "level": 2,
+    "id": "-80.179615:8.550252:2026-03-11",
+    "origin": "Global Forest Watch · Alertas integradas (Earth Engine) · muestra aleatoria",
+    "simulated": false
+   },
+   "result": "Cambio visible",
+   "before": "2026-01-31",
+   "after": "2026-03-12",
+   "notes": "Comparación Sentinel-2 del 2026-01-31 (antes) y del 2026-03-12 (después) en Earth Engine. Aparece una abertura parda o rojiza sobre el punto donde antes había vegetación."
+  },
+  {
+   "id": "RC-G17",
+   "alert": {
+    "district": "Penonomé",
+    "province": "Coclé",
+    "lat": 8.76477,
+    "lon": -80.282562,
+    "date": "2026-03-11",
+    "level": 2,
+    "id": "-80.282562:8.764770:2026-03-11",
+    "origin": "Global Forest Watch · Alertas integradas (Earth Engine) · muestra aleatoria",
+    "simulated": false
+   },
+   "result": "No evaluable",
+   "before": "",
+   "after": "2026-03-12",
+   "notes": "No se encontró un par de imágenes Sentinel-2 despejado sobre el punto antes de la alerta."
+  },
+  {
+   "id": "RC-G18",
+   "alert": {
+    "district": "Penonomé",
+    "province": "Coclé",
+    "lat": 8.819477,
+    "lon": -80.189047,
+    "date": "2026-03-11",
+    "level": 2,
+    "id": "-80.189047:8.819477:2026-03-11",
+    "origin": "Global Forest Watch · Alertas integradas (Earth Engine) · muestra aleatoria",
+    "simulated": false
+   },
+   "result": "Cambio visible",
+   "before": "2026-01-23",
+   "after": "2026-03-27",
+   "notes": "Comparación Sentinel-2 del 2026-01-23 (antes) y del 2026-03-27 (después) en Earth Engine. Aparece una abertura parda o rojiza sobre el punto donde antes había vegetación."
+  },
+  {
+   "id": "RC-G19",
+   "alert": {
+    "district": "Penonomé",
+    "province": "Coclé",
+    "lat": 8.97282,
+    "lon": -80.248605,
+    "date": "2026-03-11",
+    "level": 2,
+    "id": "-80.248605:8.972820:2026-03-11",
+    "origin": "Global Forest Watch · Alertas integradas (Earth Engine) · muestra aleatoria",
+    "simulated": false
+   },
+   "result": "Cambio visible",
+   "before": "2025-12-27",
+   "after": "2026-03-12",
+   "notes": "Comparación Sentinel-2 del 2025-12-27 (antes) y del 2026-03-12 (después) en Earth Engine. Aparece una abertura parda o rojiza sobre el punto donde antes había vegetación."
+  },
+  {
+   "id": "RC-G20",
+   "alert": {
+    "district": "Penonomé",
+    "province": "Coclé",
+    "lat": 8.862866,
+    "lon": -80.299001,
+    "date": "2026-03-11",
+    "level": 2,
+    "id": "-80.299001:8.862866:2026-03-11",
+    "origin": "Global Forest Watch · Alertas integradas (Earth Engine) · muestra aleatoria",
+    "simulated": false
+   },
+   "result": "No evaluable",
+   "before": "",
+   "after": "2026-04-16",
+   "notes": "No se encontró un par de imágenes Sentinel-2 despejado sobre el punto antes de la alerta."
+  },
+  {
+   "id": "RC-G21",
+   "alert": {
+    "district": "Penonomé",
+    "province": "Coclé",
+    "lat": 8.863135,
+    "lon": -80.299809,
+    "date": "2026-03-11",
+    "level": 2,
+    "id": "-80.299809:8.863135:2026-03-11",
+    "origin": "Global Forest Watch · Alertas integradas (Earth Engine) · muestra aleatoria",
+    "simulated": false
+   },
+   "result": "No evaluable",
+   "before": "",
+   "after": "2026-04-16",
+   "notes": "No se encontró un par de imágenes Sentinel-2 despejado sobre el punto antes de la alerta."
+  },
+  {
+   "id": "RC-G22",
+   "alert": {
+    "district": "Penonomé",
+    "province": "Coclé",
+    "lat": 8.709793,
+    "lon": -80.372842,
+    "date": "2026-03-11",
+    "level": 2,
+    "id": "-80.372842:8.709793:2026-03-11",
+    "origin": "Global Forest Watch · Alertas integradas (Earth Engine) · muestra aleatoria",
+    "simulated": false
+   },
+   "result": "Cambio visible",
+   "before": "2026-01-21",
+   "after": "2026-03-12",
+   "notes": "Comparación Sentinel-2 del 2026-01-21 (antes) y del 2026-03-12 (después) en Earth Engine. Aparece una abertura parda o rojiza sobre el punto donde antes había vegetación."
+  },
+  {
+   "id": "RC-G23",
+   "alert": {
+    "district": "Penonomé",
+    "province": "Coclé",
+    "lat": 8.848044,
+    "lon": -80.243485,
+    "date": "2026-03-11",
+    "level": 2,
+    "id": "-80.243485:8.848044:2026-03-11",
+    "origin": "Global Forest Watch · Alertas integradas (Earth Engine) · muestra aleatoria",
+    "simulated": false
+   },
+   "result": "Sin cambio visible",
+   "before": "2026-01-21",
+   "after": "2026-03-12",
+   "notes": "Comparación Sentinel-2 del 2026-01-21 (antes) y del 2026-03-12 (después) en Earth Engine. El punto conserva la misma cobertura en las dos fechas."
+  },
+  {
+   "id": "RC-G24",
+   "alert": {
+    "district": "Penonomé",
+    "province": "Coclé",
+    "lat": 8.841037,
+    "lon": -80.274477,
+    "date": "2026-03-11",
+    "level": 2,
+    "id": "-80.274477:8.841037:2026-03-11",
+    "origin": "Global Forest Watch · Alertas integradas (Earth Engine) · muestra aleatoria",
+    "simulated": false
+   },
+   "result": "Cambio visible",
+   "before": "2026-01-08",
+   "after": "2026-04-16",
+   "notes": "Comparación Sentinel-2 del 2026-01-08 (antes) y del 2026-04-16 (después) en Earth Engine. Aparece una abertura parda o rojiza sobre el punto donde antes había vegetación."
+  },
+  {
+   "id": "RC-G25",
+   "alert": {
+    "district": "La Pintada",
+    "province": "Coclé",
+    "lat": 8.680149,
+    "lon": -80.403295,
+    "date": "2026-03-11",
+    "level": 2,
+    "id": "-80.403295:8.680149:2026-03-11",
+    "origin": "Global Forest Watch · Alertas integradas (Earth Engine) · muestra aleatoria",
+    "simulated": false
+   },
+   "result": "Cambio visible",
+   "before": "2026-01-31",
+   "after": "2026-03-12",
+   "notes": "Comparación Sentinel-2 del 2026-01-31 (antes) y del 2026-03-12 (después) en Earth Engine. Aparece una abertura parda o rojiza sobre el punto donde antes había vegetación."
+  },
+  {
+   "id": "RC-G26",
+   "alert": {
+    "district": "La Pintada",
+    "province": "Coclé",
+    "lat": 8.750217,
+    "lon": -80.664166,
+    "date": "2026-03-18",
+    "level": 2,
+    "id": "-80.664166:8.750217:2026-03-18",
+    "origin": "Global Forest Watch · Alertas integradas (Earth Engine) · muestra aleatoria",
+    "simulated": false
+   },
+   "result": "Cambio visible",
+   "before": "2025-12-22",
+   "after": "2026-04-16",
+   "notes": "Comparación Sentinel-2 del 2025-12-22 (antes) y del 2026-04-16 (después) en Earth Engine. Aparece una abertura parda o rojiza sobre el punto donde antes había vegetación."
+  },
+  {
+   "id": "RC-G27",
+   "alert": {
+    "district": "Los Pozos",
+    "province": "Herrera",
+    "lat": 7.622113,
+    "lon": -80.724533,
+    "date": "2026-02-06",
+    "level": 3,
+    "id": "-80.724533:7.622113:2026-02-06",
+    "origin": "Global Forest Watch · Alertas integradas (Earth Engine) · muestra aleatoria",
+    "simulated": false
+   },
+   "result": "Cambio visible",
+   "before": "2025-12-19",
+   "after": "2026-03-07",
+   "notes": "Comparación Sentinel-2 del 2025-12-19 (antes) y del 2026-03-07 (después) en Earth Engine. Aparece una abertura parda o rojiza sobre el punto donde antes había vegetación."
+  },
+  {
+   "id": "RC-G28",
+   "alert": {
+    "district": "Las Minas",
+    "province": "Herrera",
+    "lat": 7.721826,
+    "lon": -80.863323,
+    "date": "2026-02-09",
+    "level": 2,
+    "id": "-80.863323:7.721826:2026-02-09",
+    "origin": "Global Forest Watch · Alertas integradas (Earth Engine) · muestra aleatoria",
+    "simulated": false
+   },
+   "result": "Cambio visible",
+   "before": "2026-01-08",
+   "after": "2026-02-10",
+   "notes": "Comparación Sentinel-2 del 2026-01-08 (antes) y del 2026-02-10 (después) en Earth Engine. Aparece una abertura parda o rojiza sobre el punto donde antes había vegetación."
+  },
+  {
+   "id": "RC-G29",
+   "alert": {
+    "district": "Mariato",
+    "province": "Herrera",
+    "lat": 7.573604,
+    "lon": -80.783283,
+    "date": "2026-02-12",
+    "level": 2,
+    "id": "-80.783283:7.573604:2026-02-12",
+    "origin": "Global Forest Watch · Alertas integradas (Earth Engine) · muestra aleatoria",
+    "simulated": false
+   },
+   "result": "Sin cambio visible",
+   "before": "2026-01-08",
+   "after": "2026-03-07",
+   "notes": "Comparación Sentinel-2 del 2026-01-08 (antes) y del 2026-03-07 (después) en Earth Engine. El punto conserva la misma cobertura en las dos fechas."
+  },
+  {
+   "id": "RC-G30",
+   "alert": {
+    "district": "Las Minas",
+    "province": "Herrera",
+    "lat": 7.647176,
+    "lon": -80.841763,
+    "date": "2026-02-12",
+    "level": 2,
+    "id": "-80.841763:7.647176:2026-02-12",
+    "origin": "Global Forest Watch · Alertas integradas (Earth Engine) · muestra aleatoria",
+    "simulated": false
+   },
+   "result": "Cambio visible",
+   "before": "2026-01-08",
+   "after": "2026-03-07",
+   "notes": "Comparación Sentinel-2 del 2026-01-08 (antes) y del 2026-03-07 (después) en Earth Engine. Aparece una abertura parda o rojiza sobre el punto donde antes había vegetación."
+  },
+  {
+   "id": "RC-G31",
+   "alert": {
+    "district": "Los Pozos",
+    "province": "Herrera",
+    "lat": 7.592199,
+    "lon": -80.777354,
+    "date": "2026-02-12",
+    "level": 2,
+    "id": "-80.777354:7.592199:2026-02-12",
+    "origin": "Global Forest Watch · Alertas integradas (Earth Engine) · muestra aleatoria",
+    "simulated": false
+   },
+   "result": "Sin cambio visible",
+   "before": "2026-01-08",
+   "after": "2026-03-07",
+   "notes": "Comparación Sentinel-2 del 2026-01-08 (antes) y del 2026-03-07 (después) en Earth Engine. El punto conserva la misma cobertura en las dos fechas."
+  },
+  {
+   "id": "RC-G32",
+   "alert": {
+    "district": "Los Pozos",
+    "province": "Herrera",
+    "lat": 7.592199,
+    "lon": -80.777623,
+    "date": "2026-02-24",
+    "level": 2,
+    "id": "-80.777623:7.592199:2026-02-24",
+    "origin": "Global Forest Watch · Alertas integradas (Earth Engine) · muestra aleatoria",
+    "simulated": false
+   },
+   "result": "Sin cambio visible",
+   "before": "2026-01-08",
+   "after": "2026-03-07",
+   "notes": "Comparación Sentinel-2 del 2026-01-08 (antes) y del 2026-03-07 (después) en Earth Engine. El punto conserva la misma cobertura en las dos fechas."
+  },
+  {
+   "id": "RC-G33",
+   "alert": {
+    "district": "Mariato",
+    "province": "Herrera",
+    "lat": 7.540726,
+    "lon": -80.723185,
+    "date": "2026-02-24",
+    "level": 2,
+    "id": "-80.723185:7.540726:2026-02-24",
+    "origin": "Global Forest Watch · Alertas integradas (Earth Engine) · muestra aleatoria",
+    "simulated": false
+   },
+   "result": "Sin cambio visible",
+   "before": "2026-01-08",
+   "after": "2026-03-22",
+   "notes": "Comparación Sentinel-2 del 2026-01-08 (antes) y del 2026-03-22 (después) en Earth Engine. El punto conserva la misma cobertura en las dos fechas."
+  },
+  {
+   "id": "RC-G34",
+   "alert": {
+    "district": "Los Pozos",
+    "province": "Herrera",
+    "lat": 7.626694,
+    "lon": -80.777354,
+    "date": "2026-02-24",
+    "level": 2,
+    "id": "-80.777354:7.626694:2026-02-24",
+    "origin": "Global Forest Watch · Alertas integradas (Earth Engine) · muestra aleatoria",
+    "simulated": false
+   },
+   "result": "Sin cambio visible",
+   "before": "2025-12-22",
+   "after": "2026-03-12",
+   "notes": "Comparación Sentinel-2 del 2025-12-22 (antes) y del 2026-03-12 (después) en Earth Engine. El punto conserva la misma cobertura en las dos fechas."
+  },
+  {
+   "id": "RC-G35",
+   "alert": {
+    "district": "Las Minas",
+    "province": "Herrera",
+    "lat": 7.651218,
+    "lon": -80.830444,
+    "date": "2026-02-24",
+    "level": 2,
+    "id": "-80.830444:7.651218:2026-02-24",
+    "origin": "Global Forest Watch · Alertas integradas (Earth Engine) · muestra aleatoria",
+    "simulated": false
+   },
+   "result": "Cambio visible",
+   "before": "2026-01-21",
+   "after": "2026-03-02",
+   "notes": "Comparación Sentinel-2 del 2026-01-21 (antes) y del 2026-03-02 (después) en Earth Engine. Aparece una abertura parda o rojiza sobre el punto donde antes había vegetación."
+  },
+  {
+   "id": "RC-G36",
+   "alert": {
+    "district": "Las Minas",
+    "province": "Herrera",
+    "lat": 7.748236,
+    "lon": -80.882726,
+    "date": "2026-03-02",
+    "level": 3,
+    "id": "-80.882726:7.748236:2026-03-02",
+    "origin": "Global Forest Watch · Alertas integradas (Earth Engine) · muestra aleatoria",
+    "simulated": false
+   },
+   "result": "Cambio visible",
+   "before": "2025-12-27",
+   "after": "2026-03-07",
+   "notes": "Comparación Sentinel-2 del 2025-12-27 (antes) y del 2026-03-07 (después) en Earth Engine. Aparece una abertura parda o rojiza sobre el punto donde antes había vegetación."
+  },
+  {
+   "id": "RC-G37",
+   "alert": {
+    "district": "Los Pozos",
+    "province": "Herrera",
+    "lat": 7.573604,
+    "lon": -80.754986,
+    "date": "2026-03-08",
+    "level": 2,
+    "id": "-80.754986:7.573604:2026-03-08",
+    "origin": "Global Forest Watch · Alertas integradas (Earth Engine) · muestra aleatoria",
+    "simulated": false
+   },
+   "result": "Sin cambio visible",
+   "before": "2026-01-08",
+   "after": "2026-03-27",
+   "notes": "Comparación Sentinel-2 del 2026-01-08 (antes) y del 2026-03-27 (después) en Earth Engine. El punto conserva la misma cobertura en las dos fechas."
+  },
+  {
+   "id": "RC-G38",
+   "alert": {
+    "district": "Las Minas",
+    "province": "Herrera",
+    "lat": 7.75174,
+    "lon": -80.776276,
+    "date": "2026-03-11",
+    "level": 2,
+    "id": "-80.776276:7.751740:2026-03-11",
+    "origin": "Global Forest Watch · Alertas integradas (Earth Engine) · muestra aleatoria",
+    "simulated": false
+   },
+   "result": "No evaluable",
+   "before": "2026-01-31",
+   "after": "2026-03-12",
+   "notes": "No se encontró un par de imágenes Sentinel-2 despejado sobre el punto."
+  },
+  {
+   "id": "RC-G39",
+   "alert": {
+    "district": "Mariato",
+    "province": "Los Santos",
+    "lat": 7.415141,
+    "lon": -80.718604,
+    "date": "2026-02-06",
+    "level": 2,
+    "id": "-80.718604:7.415141:2026-02-06",
+    "origin": "Global Forest Watch · Alertas integradas (Earth Engine) · muestra aleatoria",
+    "simulated": false
+   },
+   "result": "No evaluable",
+   "before": "",
+   "after": "2026-02-25",
+   "notes": "No se encontró un par de imágenes Sentinel-2 despejado sobre el punto antes de la alerta."
+  },
+  {
+   "id": "RC-G40",
+   "alert": {
+    "district": "Tonosí",
+    "province": "Los Santos",
+    "lat": 7.308152,
+    "lon": -80.645571,
+    "date": "2026-02-12",
+    "level": 2,
+    "id": "-80.645571:7.308152:2026-02-12",
+    "origin": "Global Forest Watch · Alertas integradas (Earth Engine) · muestra aleatoria",
+    "simulated": false
+   },
+   "result": "Sin cambio visible",
+   "before": "2026-01-08",
+   "after": "2026-02-25",
+   "notes": "Comparación Sentinel-2 del 2026-01-08 (antes) y del 2026-02-25 (después) en Earth Engine. El punto conserva la misma cobertura en las dos fechas."
+  },
+  {
+   "id": "RC-G41",
+   "alert": {
+    "district": "Tonosí",
+    "province": "Los Santos",
+    "lat": 7.314081,
+    "lon": -80.584126,
+    "date": "2026-02-12",
+    "level": 2,
+    "id": "-80.584126:7.314081:2026-02-12",
+    "origin": "Global Forest Watch · Alertas integradas (Earth Engine) · muestra aleatoria",
+    "simulated": false
+   },
+   "result": "Sin cambio visible",
+   "before": "2026-01-08",
+   "after": "2026-02-25",
+   "notes": "Comparación Sentinel-2 del 2026-01-08 (antes) y del 2026-02-25 (después) en Earth Engine. El punto conserva la misma cobertura en las dos fechas."
+  },
+  {
+   "id": "RC-G42",
+   "alert": {
+    "district": "Tonosí",
+    "province": "Los Santos",
+    "lat": 7.364746,
+    "lon": -80.619969,
+    "date": "2026-02-12",
+    "level": 2,
+    "id": "-80.619969:7.364746:2026-02-12",
+    "origin": "Global Forest Watch · Alertas integradas (Earth Engine) · muestra aleatoria",
+    "simulated": false
+   },
+   "result": "Sin cambio visible",
+   "before": "2026-01-08",
+   "after": "2026-02-25",
+   "notes": "Comparación Sentinel-2 del 2026-01-08 (antes) y del 2026-02-25 (después) en Earth Engine. El punto conserva la misma cobertura en las dos fechas."
+  },
+  {
+   "id": "RC-G43",
+   "alert": {
+    "district": "Tonosí",
+    "province": "Los Santos",
+    "lat": 7.357469,
+    "lon": -80.593289,
+    "date": "2026-02-12",
+    "level": 2,
+    "id": "-80.593289:7.357469:2026-02-12",
+    "origin": "Global Forest Watch · Alertas integradas (Earth Engine) · muestra aleatoria",
+    "simulated": false
+   },
+   "result": "No evaluable",
+   "before": "2026-01-08",
+   "after": "2026-02-25",
+   "notes": "No se encontró un par de imágenes Sentinel-2 despejado sobre el punto."
+  },
+  {
+   "id": "RC-G44",
+   "alert": {
+    "district": "Tonosí",
+    "province": "Los Santos",
+    "lat": 7.321357,
+    "lon": -80.643954,
+    "date": "2026-02-24",
+    "level": 2,
+    "id": "-80.643954:7.321357:2026-02-24",
+    "origin": "Global Forest Watch · Alertas integradas (Earth Engine) · muestra aleatoria",
+    "simulated": false
+   },
+   "result": "Sin cambio visible",
+   "before": "2026-01-21",
+   "after": "2026-02-25",
+   "notes": "Comparación Sentinel-2 del 2026-01-21 (antes) y del 2026-02-25 (después) en Earth Engine. El punto conserva la misma cobertura en las dos fechas."
+  },
+  {
+   "id": "RC-G45",
+   "alert": {
+    "district": "Tonosí",
+    "province": "Los Santos",
+    "lat": 7.391426,
+    "lon": -80.615657,
+    "date": "2026-02-24",
+    "level": 2,
+    "id": "-80.615657:7.391426:2026-02-24",
+    "origin": "Global Forest Watch · Alertas integradas (Earth Engine) · muestra aleatoria",
+    "simulated": false
+   },
+   "result": "Sin cambio visible",
+   "before": "2025-12-19",
+   "after": "2026-03-12",
+   "notes": "Comparación Sentinel-2 del 2025-12-19 (antes) y del 2026-03-12 (después) en Earth Engine. El punto conserva la misma cobertura en las dos fechas."
+  },
+  {
+   "id": "RC-G46",
+   "alert": {
+    "district": "Tonosí",
+    "province": "Los Santos",
+    "lat": 7.274734,
+    "lon": -80.609998,
+    "date": "2026-03-04",
+    "level": 2,
+    "id": "-80.609998:7.274734:2026-03-04",
+    "origin": "Global Forest Watch · Alertas integradas (Earth Engine) · muestra aleatoria",
+    "simulated": false
+   },
+   "result": "Sin cambio visible",
+   "before": "2026-01-31",
+   "after": "2026-03-07",
+   "notes": "Comparación Sentinel-2 del 2026-01-31 (antes) y del 2026-03-07 (después) en Earth Engine. El punto conserva la misma cobertura en las dos fechas."
+  },
+  {
+   "id": "RC-G47",
+   "alert": {
+    "district": "Tonosí",
+    "province": "Los Santos",
+    "lat": 7.391426,
+    "lon": -80.615927,
+    "date": "2026-03-08",
+    "level": 2,
+    "id": "-80.615927:7.391426:2026-03-08",
+    "origin": "Global Forest Watch · Alertas integradas (Earth Engine) · muestra aleatoria",
+    "simulated": false
+   },
+   "result": "Sin cambio visible",
+   "before": "2026-01-31",
+   "after": "2026-03-12",
+   "notes": "Comparación Sentinel-2 del 2026-01-31 (antes) y del 2026-03-12 (después) en Earth Engine. El punto conserva la misma cobertura en las dos fechas."
+  },
+  {
+   "id": "RC-G48",
+   "alert": {
+    "district": "Tonosí",
+    "province": "Los Santos",
+    "lat": 7.460955,
+    "lon": -80.693272,
+    "date": "2026-03-08",
+    "level": 2,
+    "id": "-80.693272:7.460955:2026-03-08",
+    "origin": "Global Forest Watch · Alertas integradas (Earth Engine) · muestra aleatoria",
+    "simulated": false
+   },
+   "result": "Sin cambio visible",
+   "before": "2026-01-31",
+   "after": "2026-03-22",
+   "notes": "Comparación Sentinel-2 del 2026-01-31 (antes) y del 2026-03-22 (después) en Earth Engine. El punto conserva la misma cobertura en las dos fechas."
+  },
+  {
+   "id": "RC-G49",
+   "alert": {
+    "district": "Tonosí",
+    "province": "Los Santos",
+    "lat": 7.317314,
+    "lon": -80.567957,
+    "date": "2026-03-08",
+    "level": 2,
+    "id": "-80.567957:7.317314:2026-03-08",
+    "origin": "Global Forest Watch · Alertas integradas (Earth Engine) · muestra aleatoria",
+    "simulated": false
+   },
+   "result": "Sin cambio visible",
+   "before": "2026-01-31",
+   "after": "2026-03-09",
+   "notes": "Comparación Sentinel-2 del 2026-01-31 (antes) y del 2026-03-09 (después) en Earth Engine. El punto conserva la misma cobertura en las dos fechas."
+  },
+  {
+   "id": "RC-G50",
+   "alert": {
+    "district": "Tonosí",
+    "province": "Los Santos",
+    "lat": 7.403553,
+    "lon": -80.636678,
+    "date": "2026-03-08",
+    "level": 2,
+    "id": "-80.636678:7.403553:2026-03-08",
+    "origin": "Global Forest Watch · Alertas integradas (Earth Engine) · muestra aleatoria",
+    "simulated": false
+   },
+   "result": "Sin cambio visible",
+   "before": "2026-01-31",
+   "after": "2026-03-12",
+   "notes": "Comparación Sentinel-2 del 2026-01-31 (antes) y del 2026-03-12 (después) en Earth Engine. El punto conserva la misma cobertura en las dos fechas."
+  }
+ ]
+}

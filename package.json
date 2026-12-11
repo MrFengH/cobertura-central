@@ -1,0 +1,12 @@
+{
+  "name": "cobertura-central",
+  "private": true,
+  "description": "Sistema de alerta temprana de pérdida forestal: pruebas funcionales y servidor local",
+  "scripts": {
+    "servir": "node herramientas/servir.js",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0"
+  }
+}

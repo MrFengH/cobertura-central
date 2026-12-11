@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Propuesta C · Bandeja de triage · Cobertura Central</title>
+<style>
+:root{--fondo:#f6f7f8;--sup:#fff;--linea:#e3e6e9;--linea2:#eef0f2;--tinta:#16191c;--sec:#5b636b;--ter:#8a939b;--acento:#0f6b5c;--acento-s:#e3f1ee;--n2:#2f7fb0;--n3:#c46a1c;--n4:#b8306e;--rojo:#a8402a;
+  color-scheme:light;font:13.5px/1.45 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--fondo);color:var(--tinta);display:grid;grid-template-rows:auto auto 1fr;accent-color:var(--acento)}
+::selection{background:#bfe0d9}*{scrollbar-width:thin;scrollbar-color:#c9ced3 transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--acento);outline-offset:1px}
+.barra{display:flex;align-items:center;gap:14px;padding:0 16px;height:48px;background:var(--sup);border-bottom:1px solid var(--linea)}
+.logo{font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.logo i{width:10px;height:10px;background:var(--acento);border-radius:2px;transform:rotate(45deg)}
+.buscar{flex:0 1 340px;margin-left:12px;border:1px solid var(--linea);border-radius:6px;padding:6px 10px;background:var(--fondo);color:var(--ter)}
+.modulos{display:flex;gap:2px;margin-left:auto}
+.modulos button{background:none;border:0;padding:6px 10px;border-radius:5px;color:var(--sec)}
+.modulos button[aria-current=page]{background:var(--acento-s);color:var(--acento);font-weight:600}
+.modulos button:disabled{color:var(--ter);cursor:not-allowed}
+.sync{display:flex;gap:18px;align-items:center;padding:7px 16px;background:#fff8e8;border-bottom:1px solid #f0e0b8;font-size:12.5px;color:#5e4a1c}
+.sync b{font-weight:600;color:#3d2f0e}
+.sync .ok::before,.sync .no::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.sync .ok::before{background:#2f8a5a}.sync .no::before{background:#b9a27a}
+.tres{display:grid;grid-template-columns:200px minmax(380px,1fr) minmax(400px,1.05fr);min-height:0}
+.vista[hidden]{display:none!important}
+aside{border-right:1px solid var(--linea);padding:12px 8px;background:var(--fondo);overflow:auto}
+aside h2{font-size:11.5px;font-weight:600;color:var(--ter);margin:10px 8px 4px}
+.carpeta{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;width:100%;padding:6px 8px;border-radius:5px;cursor:pointer;color:var(--sec)}
+.carpeta:hover{background:#eceef0}
+.carpeta[aria-current=true]{background:var(--sup);color:var(--tinta);font-weight:600;box-shadow:0 0 0 1px var(--linea)}
+.carpeta span:last-child{color:var(--ter);font-weight:400}
+.lista{border-right:1px solid var(--linea);background:var(--sup);display:flex;flex-direction:column;min-height:0}
+.cab{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--linea)}
+.cab h1{font-size:15px;margin:0}
+.cab select{border:1px solid var(--linea);border-radius:5px;padding:4px 6px;background:var(--sup);font:inherit;font-size:12.5px}
+.filas{overflow:auto;flex:1}
+.fila{all:unset;box-sizing:border-box;display:grid;grid-template-columns:44px 1fr auto;gap:1px 12px;width:100%;padding:9px 14px;border-bottom:1px solid var(--linea2);cursor:pointer}
+.fila:hover{background:#f8f9fa}
+.fila[aria-current=true]{background:var(--acento-s)}
+.p{grid-row:1/3;align-self:center;font-weight:700;font-size:13px;text-align:center;border-radius:4px;padding:5px 0}
+.p.Alta{background:#fbe6df;color:var(--rojo)}.p.Media{background:#f1f2f4;color:var(--tinta)}.p.Baja{background:transparent;color:var(--ter);box-shadow:inset 0 0 0 1px var(--linea)}
+.f1{font-weight:600}.f2{color:var(--sec);font-size:12.5px}
+.f3{grid-column:3;grid-row:1/3;align-self:center;text-align:right;font-size:12px;color:var(--sec)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.vacio{padding:40px 24px;color:var(--sec);max-width:46ch}
+.vacio b{display:block;color:var(--tinta);font-size:15px;margin-bottom:6px}
+.det{overflow:auto;background:var(--sup)}
+.det-cab{padding:14px 18px 10px;border-bottom:1px solid var(--linea)}
+.det-cab h2{margin:2px 0 0;font-size:18px}
+.ref{font:12px "Cascadia Mono",Consolas,monospace;color:var(--ter)}
+.acciones{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.btn{border:1px solid var(--linea);background:var(--sup);border-radius:6px;padding:6px 11px;font-weight:500}
+.btn:hover{background:#f3f4f6}
+.btn.prim{background:var(--acento);border-color:var(--acento);color:#fff}
+.btn.prim:hover{background:#0b5a4d}
+.tres-ejes{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--linea);border-bottom:1px solid var(--linea)}
+.tres-ejes div{background:var(--sup);padding:10px 18px}
+.tres-ejes small{display:block;font-size:11.5px;color:var(--ter)}
+.tres-ejes b{font-weight:600}
+.cuerpo{padding:14px 18px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mini{border:1px solid var(--linea);border-radius:6px;overflow:hidden;background:#f2f4f2;aspect-ratio:1}
+.mini svg{width:100%;height:100%;display:block}
+.distrito{fill:#e4e9e5;stroke:#b7c2ba;stroke-width:.6}
+.punto{stroke:#fff;stroke-width:1.2}.punto.n2{fill:var(--n2)}.punto.n3{fill:var(--n3)}.punto.n4{fill:var(--n4)}
+.punto.activo{stroke:var(--tinta);stroke-width:2.5}
+dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:0;font-size:13px;align-content:start}
+dt{color:var(--ter)}dd{margin:0}
+.obs{grid-column:1/-1;font-size:13px;color:var(--sec);border-top:1px solid var(--linea2);padding-top:12px}
+.comparador{grid-column:1/-1;position:relative;aspect-ratio:16/10;border-radius:6px;overflow:hidden;--corte:50%}
+.comparador img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.comparador .despues{position:absolute;inset:0}
+.comparador::after{content:"";position:absolute;top:0;bottom:0;left:var(--corte);width:2px;background:#fff;pointer-events:none}
+.comparador input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize}
+.comparador .etq{position:absolute;top:8px;background:#000a;color:#fff;padding:2px 7px;border-radius:4px;font-size:11.5px}
+.etq.izq{left:8px}.etq.der{right:8px}
+.sinimg{grid-column:1/-1;border:1px dashed var(--linea);border-radius:6px;padding:14px;color:var(--sec);font-size:12.5px}
+.criterio{grid-column:1/-1;font-size:12px;color:var(--ter)}
+.aviso{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:8px 14px;border-radius:6px;font-size:12.5px;opacity:0;transition:opacity .2s}
+.aviso.ver{opacity:1}
+.mapa-g{grid-column:1/-1;display:grid;grid-template-columns:1fr 340px;min-height:0}
+.mapa-g svg{width:100%;height:100%;display:block;background:#eef1ee}
+@media(max-width:1100px){.tres{grid-template-columns:170px 1fr}.det{display:none}.tres.abierto .lista{display:none}.tres.abierto .det{display:block}}
+@media(max-width:700px){body{grid-template-rows:auto auto auto 1fr;overflow-x:hidden}.barra{min-width:0}.modulos{min-width:0}.lista,.tres{min-width:0}.buscar{display:none}.modulos{overflow:auto}.sync{flex-wrap:wrap;gap:4px 14px}.tres{grid-template-columns:1fr}aside{display:flex;gap:4px;overflow:auto;padding:6px;border:0;border-bottom:1px solid var(--linea)}aside h2{display:none}.carpeta{width:auto;gap:8px;white-space:nowrap}.cuerpo{grid-template-columns:1fr}.tres-ejes div{padding:8px 12px}}
+</style>
+</head>
+<body>
+<div class="barra"><span class="logo"><i></i>Cobertura Central</span><span class="buscar">Buscar distrito, caso o coordenada…</span>
+  <nav class="modulos" aria-label="Módulos"><button disabled title="Fase 3">Monitoreo</button><button aria-current="page">Alertas</button><button disabled title="Fase 3">Verificación</button><button disabled title="Fase 3">Seguimiento</button><button disabled title="Fase 3">Análisis</button></nav></div>
+<div class="sync" role="status"><span class="ok">Fuente GFW <b>v20261210</b> disponible (comprobado 10 dic 2026)</span><span class="no">Última sincronización: <b>ninguna</b>, la actualización automática aún no está configurada</span><span>Mostrando el piloto histórico 1 feb – 30 abr 2026</span></div>
+<div class="tres" id="app">
+  <aside aria-label="Bandejas"><h2>Bandejas</h2><div id="carpetas"></div></aside>
+  <section class="lista"><div class="cab"><h1 id="titulo"></h1><select id="orden" aria-label="Ordenar"><option value="p">Prioridad</option><option value="f">Fecha de detección</option></select></div><div class="filas" id="filas"></div></section>
+  <section class="det" id="det" aria-live="polite"></section>
+</div>
+<div class="aviso" id="aviso" role="status"></div>
+<script src="datos.js"></script><script src="rcp06.js"></script><script src="comun.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+// Estado inicial derivado del resultado real de la verificación.
+const estado=new Map(ALERTAS.map(a=>[a.caso,a.result==='Cambio visible'?'revisadas':a.result==='Sin cambio visible'?'descartadas':'pendientes']));
+const BANDEJAS=[['nuevas','Nuevas'],['pendientes','Pendientes'],['revisadas','Revisadas'],['descartadas','Descartadas']];
+let bandeja='revisadas',activo=null;
+function aviso(t){const a=$('#aviso');a.textContent=t;a.classList.add('ver');clearTimeout(aviso.t);aviso.t=setTimeout(()=>a.classList.remove('ver'),2200);}
+function render(){
+  $('#carpetas').innerHTML=BANDEJAS.map(([k,n])=>`<button class="carpeta" aria-current="${k===bandeja}" data-b="${k}"><span>${n}</span><span>${[...estado.values()].filter(v=>v===k).length}</span></button>`).join('');
+  $('#titulo').textContent=BANDEJAS.find(b=>b[0]===bandeja)[1];
+  const lista=ALERTAS.filter(a=>estado.get(a.caso)===bandeja).sort($('#orden').value==='f'?(a,b)=>b.date.localeCompare(a.date):(a,b)=>b.prioridad-a.prioridad);
+  if(!lista.length){
+    $('#filas').innerHTML=bandeja==='nuevas'?`<div class="vacio"><b>Sin alertas nuevas</b>Esta bandeja recibirá las detecciones que aparezcan entre una sincronización y la siguiente. Hoy está vacía porque la sincronización periódica aún no está activa: no se muestran datos simulados.</div>`:`<div class="vacio"><b>Bandeja vacía</b>No hay alertas en este estado.</div>`;
+    $('#det').innerHTML='';return;
+  }
+  if(!lista.some(a=>a.caso===activo))activo=lista[0].caso;
+  $('#filas').innerHTML=lista.map(a=>`<button class="fila" aria-current="${a.caso===activo}" data-c="${a.caso}"><span class="p ${banda(a.prioridad)}" title="Prioridad operativa ${banda(a.prioridad).toLowerCase()}">${a.prioridad}</span><span class="f1">${a.district}, ${a.province}</span><span class="f3"><i class="dot" style="background:var(--n${a.level})"></i>${NIVEL[a.level]}<br>${fecha(a.date)}</span><span class="f2">${a.caso} · ${a.origen} · ${a.result}</span></button>`).join('');
+  detalle(ALERTAS.find(a=>a.caso===activo));
+}
+function detalle(a){
+  const img=a.caso==='RC-P06';
+  $('#det').innerHTML=`<div class="det-cab"><span class="ref">${a.caso} · ${a.origen}</span><h2>${a.district}, ${a.province}</h2>
+    <div class="acciones"><button class="btn prim" data-a="revisadas">Marcar revisada</button><button class="btn" data-a="descartadas">Descartar</button><button class="btn" data-a="pendientes">Devolver a pendientes</button><button class="btn" data-caso>Abrir caso</button></div></div>
+  <div class="tres-ejes"><div><small>Confianza satelital</small><b>${NIVEL[a.level]}</b></div><div><small>Prioridad operativa</small><b>${a.prioridad} · ${banda(a.prioridad)}</b></div><div><small>Resultado de verificación</small><b>${a.result}</b></div></div>
+  <div class="cuerpo">
+    ${img?'<div class="comparador" id="comp"></div>':`<div class="sinimg">Fechas de las escenas Sentinel-2 revisadas: ${a.before?fecha(a.before.date)+' y '+fecha(a.after.date):'no disponibles'}. Los recortes de imagen de esta alerta se generarán en la sincronización (Fase 2).</div>`}
+    <div class="mini"><svg id="mini" role="img" aria-label="Ubicación de la alerta"></svg></div>
+    <dl><dt>Detección</dt><dd>${fecha(a.date)}</dd><dt>Coordenadas</dt><dd>${a.lat.toFixed(5)}, ${a.lon.toFixed(5)}</dd>${a.before?`<dt>Imagen antes</dt><dd>${fecha(a.before.date)}</dd><dt>Imagen después</dt><dd>${fecha(a.after.date)}</dd>`:''}<dt>Bandeja</dt><dd>${BANDEJAS.find(b=>b[0]===estado.get(a.caso))[1]}</dd></dl>
+    <p class="obs">${a.notes||'Sin observaciones.'}</p>
+    <p class="criterio">Prioridad operativa = 60 % confianza satelital + 40 % hectáreas con alerta del distrito (criterio provisional). La verificación es visual y asistida por IA en la muestra aleatoria.</p>
+  </div>`;
+  if(img)comparador($('#comp'));
+  dibujarMapa($('#mini'),{activo:a.caso,margen:10,radio:x=>x.caso===a.caso?6:2.4});
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-b]');if(b){bandeja=b.dataset.b;activo=null;render();}
+  const c=e.target.closest('[data-c]');if(c){activo=c.dataset.c;$('#app').classList.add('abierto');render();}
+  const a=e.target.closest('[data-a]');if(a){estado.set(activo,a.dataset.a);aviso(activo+' movida a '+a.textContent.toLowerCase().replace('marcar ','').replace('devolver a ',''));activo=null;render();}
+  if(e.target.closest('[data-caso]'))aviso('El módulo Seguimiento se construye en la Fase 3');
+});
+$('#orden').addEventListener('change',render);
+render();
+</script>
+</body>
+</html>
