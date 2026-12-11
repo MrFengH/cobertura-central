@@ -1,0 +1,51 @@
+id,provincia,distrito,lat,lon,fecha_alerta,confianza,resultado,fecha_antes,fecha_despues
+RC-G01,Veraguas,Soná,7.862233,-81.452707,2026-02-06,3,Cambio visible,2025-12-27,2026-02-10
+RC-G02,Veraguas,Soná,7.806717,-81.448395,2026-02-14,2,Cambio visible,2026-01-08,2026-02-25
+RC-G03,Veraguas,Soná,8.066509,-81.371589,2026-02-14,2,Sin cambio visible,2026-01-08,2026-03-02
+RC-G04,Veraguas,Las Palmas,7.868970,-81.529513,2026-02-14,2,Sin cambio visible,2026-01-08,2026-02-25
+RC-G05,Veraguas,Mariato,7.227573,-80.892159,2026-02-18,2,No evaluable,2026-01-08,
+RC-G06,Veraguas,Mariato,7.251019,-80.826132,2026-02-24,2,Sin cambio visible,2026-01-21,2026-02-25
+RC-G07,Veraguas,Soná,7.845793,-81.412283,2026-03-02,2,Cambio visible,2026-01-26,2026-03-07
+RC-G08,Veraguas,Las Palmas,7.960059,-81.505259,2026-03-02,2,Cambio visible,2026-01-26,2026-03-07
+RC-G09,Veraguas,Río de Jesús,7.950627,-81.221481,2026-03-02,2,Sin cambio visible,2026-01-26,2026-03-07
+RC-G10,Veraguas,Soná,7.836361,-81.490167,2026-03-02,3,Cambio visible,2026-01-26,2026-03-07
+RC-G11,Veraguas,Soná,8.049531,-81.253820,2026-03-10,3,Cambio visible,2026-02-05,2026-03-12
+RC-G12,Veraguas,Soná,7.875707,-81.472380,2026-03-10,2,Cambio visible,2026-01-31,2026-03-12
+RC-G13,Veraguas,Las Palmas,8.126068,-81.509301,2026-03-10,3,Cambio visible,2026-01-31,2026-03-12
+RC-G14,Coclé,Penonomé,8.596066,-80.357212,2026-02-15,3,Cambio visible,2025-12-27,2026-02-25
+RC-G15,Coclé,Penonomé,8.863674,-80.299809,2026-03-11,2,No evaluable,,2026-04-21
+RC-G16,Coclé,Antón,8.550252,-80.179615,2026-03-11,2,Cambio visible,2026-01-31,2026-03-12
+RC-G17,Coclé,Penonomé,8.764770,-80.282562,2026-03-11,2,No evaluable,,2026-03-12
+RC-G18,Coclé,Penonomé,8.819477,-80.189047,2026-03-11,2,Cambio visible,2026-01-23,2026-03-27
+RC-G19,Coclé,Penonomé,8.972820,-80.248605,2026-03-11,2,Cambio visible,2025-12-27,2026-03-12
+RC-G20,Coclé,Penonomé,8.862866,-80.299001,2026-03-11,2,No evaluable,,2026-04-16
+RC-G21,Coclé,Penonomé,8.863135,-80.299809,2026-03-11,2,No evaluable,,2026-04-16
+RC-G22,Coclé,Penonomé,8.709793,-80.372842,2026-03-11,2,Cambio visible,2026-01-21,2026-03-12
+RC-G23,Coclé,Penonomé,8.848044,-80.243485,2026-03-11,2,Sin cambio visible,2026-01-21,2026-03-12
+RC-G24,Coclé,Penonomé,8.841037,-80.274477,2026-03-11,2,Cambio visible,2026-01-08,2026-04-16
+RC-G25,Coclé,La Pintada,8.680149,-80.403295,2026-03-11,2,Cambio visible,2026-01-31,2026-03-12
+RC-G26,Coclé,La Pintada,8.750217,-80.664166,2026-03-18,2,Cambio visible,2025-12-22,2026-04-16
+RC-G27,Herrera,Los Pozos,7.622113,-80.724533,2026-02-06,3,Cambio visible,2025-12-19,2026-03-07
+RC-G28,Herrera,Las Minas,7.721826,-80.863323,2026-02-09,2,Cambio visible,2026-01-08,2026-02-10
+RC-G29,Herrera,Mariato,7.573604,-80.783283,2026-02-12,2,Sin cambio visible,2026-01-08,2026-03-07
+RC-G30,Herrera,Las Minas,7.647176,-80.841763,2026-02-12,2,Cambio visible,2026-01-08,2026-03-07
+RC-G31,Herrera,Los Pozos,7.592199,-80.777354,2026-02-12,2,Sin cambio visible,2026-01-08,2026-03-07
+RC-G32,Herrera,Los Pozos,7.592199,-80.777623,2026-02-24,2,Sin cambio visible,2026-01-08,2026-03-07
+RC-G33,Herrera,Mariato,7.540726,-80.723185,2026-02-24,2,Sin cambio visible,2026-01-08,2026-03-22
+RC-G34,Herrera,Los Pozos,7.626694,-80.777354,2026-02-24,2,Sin cambio visible,2025-12-22,2026-03-12
+RC-G35,Herrera,Las Minas,7.651218,-80.830444,2026-02-24,2,Cambio visible,2026-01-21,2026-03-02
+RC-G36,Herrera,Las Minas,7.748236,-80.882726,2026-03-02,3,Cambio visible,2025-12-27,2026-03-07
+RC-G37,Herrera,Los Pozos,7.573604,-80.754986,2026-03-08,2,Sin cambio visible,2026-01-08,2026-03-27
+RC-G38,Herrera,Las Minas,7.751740,-80.776276,2026-03-11,2,No evaluable,2026-01-31,2026-03-12
+RC-G39,Los Santos,Mariato,7.415141,-80.718604,2026-02-06,2,No evaluable,,2026-02-25
+RC-G40,Los Santos,Tonosí,7.308152,-80.645571,2026-02-12,2,Sin cambio visible,2026-01-08,2026-02-25
+RC-G41,Los Santos,Tonosí,7.314081,-80.584126,2026-02-12,2,Sin cambio visible,2026-01-08,2026-02-25
+RC-G42,Los Santos,Tonosí,7.364746,-80.619969,2026-02-12,2,Sin cambio visible,2026-01-08,2026-02-25
+RC-G43,Los Santos,Tonosí,7.357469,-80.593289,2026-02-12,2,No evaluable,2026-01-08,2026-02-25
+RC-G44,Los Santos,Tonosí,7.321357,-80.643954,2026-02-24,2,Sin cambio visible,2026-01-21,2026-02-25
+RC-G45,Los Santos,Tonosí,7.391426,-80.615657,2026-02-24,2,Sin cambio visible,2025-12-19,2026-03-12
+RC-G46,Los Santos,Tonosí,7.274734,-80.609998,2026-03-04,2,Sin cambio visible,2026-01-31,2026-03-07
+RC-G47,Los Santos,Tonosí,7.391426,-80.615927,2026-03-08,2,Sin cambio visible,2026-01-31,2026-03-12
+RC-G48,Los Santos,Tonosí,7.460955,-80.693272,2026-03-08,2,Sin cambio visible,2026-01-31,2026-03-22
+RC-G49,Los Santos,Tonosí,7.317314,-80.567957,2026-03-08,2,Sin cambio visible,2026-01-31,2026-03-09
+RC-G50,Los Santos,Tonosí,7.403553,-80.636678,2026-03-08,2,Sin cambio visible,2026-01-31,2026-03-12

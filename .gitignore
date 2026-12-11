@@ -1,0 +1,4 @@
+# Datos intermedios que generan los scripts de procesamiento
+procesamiento/trabajo/
+__pycache__/
+*.zip
