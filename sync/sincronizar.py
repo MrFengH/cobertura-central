@@ -35,7 +35,7 @@ RETENCION = 180        # días que se conservan en la base operativa
 DIST_EVENTO = 100      # m entre celdas del mismo evento
 DIAS_EVENTO = 14       # días máximos entre celdas del mismo evento
 HA_EVENTO = 0.5        # superficie mínima de un posible evento (umbral de 0,5 ha de la definición de bosque de la FAO)
-EVIDENCIAS_POR_CORRIDA = int(os.environ.get('CC_EVIDENCIAS', 12))
+EVIDENCIAS_POR_CORRIDA = int(os.environ.get('CC_EVIDENCIAS', 40))
 HISTORIAL_MAX = 300
 ESQUEMA = 1
 
