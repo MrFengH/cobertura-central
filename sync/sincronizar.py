@@ -9,9 +9,8 @@ Qué hace, en orden:
     (la primera vez: los últimos VENTANA_INICIAL días = carga histórica inicial).
  3. Deduplica por píxel y fecha. Una detección conocida cuya confianza sube se actualiza, no se duplica.
  4. Agrupa detecciones cercanas en posibles eventos de pérdida forestal y calcula su prioridad operativa.
- 5. Genera evidencias Sentinel-2 (antes/después) para los eventos nuevos más prioritarios.
- 6. Valida la salida y recién entonces reemplaza data/*.json. Si algo falla, conserva la última base
-    válida y registra el fallo en data/sincronizacion.json y data/historial.json.
+ 5. Valida y publica la base de GFW o conserva la última base válida si la fuente falla.
+ 6. Busca evidencias Sentinel-2 en la base disponible, incluso si GFW no cambió o falló.
 """
 import argparse, hashlib, json, math, os, sys, time, traceback
 from datetime import date, datetime, timedelta, timezone
@@ -26,6 +25,7 @@ from shapely.affinity import affine_transform
 
 sys.path.insert(0, str(Path(__file__).parent))
 import gfw  # noqa: E402
+import evidencias as evidencia_s2  # noqa: E402
 
 RAIZ = Path(os.environ.get('CC_RAIZ', Path(__file__).resolve().parent.parent))
 DATOS = RAIZ / 'data'
@@ -271,14 +271,17 @@ def descompactar(obj):
 
 # ---------- corrida ----------
 def sincronizar(forzar=False, hoy=None, leer=None, version=None, evidencias=True, log=print):
-    hoy = hoy or date.today()
+    with evidencia_s2.bloquear(RAIZ) as cache:
+        return _sincronizar(forzar, hoy or evidencia_s2.hoy_panama(), leer, version, evidencias, log, cache)
+
+
+def _sincronizar(forzar, hoy, leer, version, evidencias, log, cache):
     inicio = time.time()
     id_sync = 'S' + datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S.%f')[:-3] + 'Z'
     estado = leer_json('sincronizacion.json', {}) or {}
     historial = leer_json('historial.json', []) or []
     registro = {'id': id_sync, 'inicio': ahora(), 'estado': 'en_curso'}
     try:
-        geo = Geografia()
         version = version or gfw.version_vigente()
         registro['version_fuente'] = version
         ultima = estado.get('ultima_exitosa')
@@ -286,6 +289,7 @@ def sincronizar(forzar=False, hoy=None, leer=None, version=None, evidencias=True
             registro.update(estado='sin_cambios', mensaje=f'GFW sigue en {version}; no se volvió a procesar.')
             log(registro['mensaje'])
         else:
+            geo = Geografia()
             previas = descompactar(leer_json('estado/detecciones.json'))
             carga_inicial = not previas and not ultima
             if carga_inicial:
@@ -306,15 +310,6 @@ def sincronizar(forzar=False, hoy=None, leer=None, version=None, evidencias=True
             eventos = [e for e in grupos if e['ha'] >= HA_EVENTO or e['confianza_max'] == 4]
             aisladas = [e for e in grupos if not (e['ha'] >= HA_EVENTO or e['confianza_max'] == 4)]
             ev_nuevos = [e for e in eventos if e['detecciones_nuevas'] and e['primera_sync'] == id_sync]
-            if evidencias:
-                import sentinel
-                pendientes = [e for e in eventos if not (e.get('evidencia') or {}).get('completa') and (e.get('evidencia') or {}).get('intentos', 0) < 8
-                              # no reintentar el mismo evento antes de 5 días: las escenas nuevas tardan en llegar
-                              and (hoy - date.fromisoformat((e.get('evidencia') or {}).get('ultimo_intento', '2000-01-01'))).days >= 5]
-                # Primero los eventos nuevos de esta corrida; luego el resto por prioridad
-                pendientes.sort(key=lambda e: (e['primera_sync'] != id_sync, -e['prioridad']))
-                hechos = sentinel.generar(pendientes[:EVIDENCIAS_POR_CORRIDA], RAIZ, hoy, log)
-                registro['evidencias_generadas'] = hechos
             fechas = [d['fecha'] for d in dets]
             registro.update(
                 estado='exitosa', tipo='carga_inicial' if carga_inicial else 'incremental',
@@ -347,6 +342,18 @@ def sincronizar(forzar=False, hoy=None, leer=None, version=None, evidencias=True
         log('FALLÓ: ' + registro['error'])
         log(traceback.format_exc(limit=3))
         return_code = 1
+    if evidencias:
+        try:
+            stats = evidencia_s2.actualizar(RAIZ, cache, hoy, limite=EVIDENCIAS_POR_CORRIDA,
+                                            nueva_sync=id_sync if registro['estado'] == 'exitosa' else None, log=log)
+            registro['evidencias_generadas'] = stats['imagenes']
+            registro['evidencias'] = stats
+        except Exception as e:
+            registro['evidencias'] = {'error': f'{type(e).__name__}: {e}'[:500]}
+            log('FALLÓ Sentinel-2: ' + registro['evidencias']['error'])
+            log(traceback.format_exc(limit=3))
+            return_code = 1
+        registro.update(fin=ahora(), duracion_s=round(time.time() - inicio, 1))
     estado.update(esquema=ESQUEMA, fuente={'nombre': 'Global Forest Watch · alertas integradas de perturbación (GFW DIST)',
                                            'url': gfw.FUENTE, 'version_vigente': registro.get('version_fuente')})
     historial = [registro] + historial[:HISTORIAL_MAX - 1]

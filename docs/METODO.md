@@ -2,7 +2,7 @@
 
 ## 1. Fuente de detecciones
 
-Las detecciones vienen de las **alertas integradas de Global Forest Watch**, que combinan GLAD-L (Landsat), GLAD-S2 (Sentinel-2) y RADD (radar Sentinel-1).
+Las detecciones vienen de las **alertas integradas de perturbación de Global Forest Watch**, que combinan GLAD-L (Landsat), GLAD-S2 (Sentinel-2), RADD (radar Sentinel-1) y DIST-ALERT (OPERA). La capa integrada aporta alertas de perturbación de vegetación. [Ficha de la fuente integrada](https://datasets.wri.org/datasets/integrated-disturbance-alerts)
 
 - Se leen las teselas públicas en zoom 12, donde cada píxel mide unos 38 m.
 - Se usan dos capas: una filtrada por fecha, confianza y cobertura arbórea de al menos 30 %, que sirve de máscara, y otra codificada, de la que se obtienen la fecha y la confianza de cada píxel.
@@ -15,10 +15,10 @@ Las detecciones vienen de las **alertas integradas de Global Forest Watch**, que
 |---|---|
 | Primera carga | Lee los últimos 60 días y los marca como *carga inicial*. Ninguno se presenta como nuevo. |
 | Corridas siguientes | Lee desde la última fecha sincronizada menos 30 días de solape, porque GFW añade alertas con fecha atrasada. |
-| GFW no publicó una versión nueva | La corrida termina como *sin cambios* y no toca los datos. |
+| GFW no publicó una versión nueva | GFW queda como *sin cambios*. Se mantiene la base de detecciones y se buscan evidencias Sentinel-2 para los eventos elegibles. |
 | Misma detección leída de nuevo | No se duplica. El identificador es `x.y.píxel.fecha`. |
 | Sube la confianza de una detección | Se actualiza el registro y se cuenta como *actualizada*, no como nueva. |
-| Falla una tesela o la red | La corrida se marca como *fallida* y conserva intacta la última base válida (las escrituras son atómicas). El workflow abre o comenta un único Issue `sync-fallida` y lo cierra al recuperarse. |
+| Falla una tesela o la red de GFW | GFW queda como *fallida* y se conserva la última base de detecciones válida. Sentinel-2 usa los eventos ya publicados. El workflow abre o comenta un único Issue `sync-fallida` y lo cierra al recuperarse. |
 | Retención | Se descartan las detecciones de más de 180 días. |
 
 **Verificado con datos reales:**
@@ -29,7 +29,7 @@ Las detecciones vienen de las **alertas integradas de Global Forest Watch**, que
 | Segunda corrida | *Sin cambios*, porque GFW seguía en `v20261210`. |
 | Tercera corrida forzada con los mismos datos | 0 detecciones nuevas, 0 actualizadas, y los mismos identificadores de evento. |
 
-El fallo se probó con datos sintéticos en `sync/test_sincronizacion.py` y en la interfaz con una respuesta simulada en Playwright. **No se ha producido todavía un fallo real.**
+El 10 de diciembre de 2026 a las 21:08, hora de Panamá, falló la descarga de la tesela de GFW `12/1128/1963` con HTTP 502. La última base válida siguió disponible. La corrida siguiente terminó a las 21:12, recuperó la sincronización con `v20261210` y conservó 25 221 detecciones y 1505 eventos. El fallo y la recuperación figuran en el historial operativo. [Fallo real](https://github.com/MrFengH/cobertura-central/actions/runs/48695798964) · [Recuperación](https://github.com/MrFengH/cobertura-central/actions/runs/48696015779)
 
 ## 3. Posibles eventos
 
@@ -61,13 +61,14 @@ Limitaciones:
 
 ## 6. Evidencia Sentinel-2
 
-En cada corrida se buscan pares de imágenes para un máximo de 12 eventos, primero los nuevos y luego los de mayor prioridad.
+El flujo automático busca pares de imágenes para un máximo de **40 eventos por día**, primero los nuevos de esa corrida y luego los de mayor prioridad. La búsqueda se ejecuta con la base de eventos disponible y es independiente de la actualización de GFW. La carga masiva local usa la misma búsqueda y conserva los recortes existentes.
 
-- Las escenas se buscan en el catálogo STAC público de Earth Search.
+- Las escenas se buscan en el catálogo STAC público de Earth Search y se examinan desde la fecha más próxima a la ventana de interés. Cada intento puede leer hasta 24 candidatas nuevas por lado por defecto. La carga local permite hasta 60. Si falla la lectura de una escena se continúa con las demás. La caché reutiliza consultas mensuales del catálogo entre eventos vecinos y conserva los descartes de calidad para el mismo centro.
 - **Imagen anterior:** de 122 a 30 días antes de la primera detección.
 - **Imagen posterior:** hasta 92 días después de la última detección.
-- Una escena se acepta si al menos el 80 % de una ventana de 640 m y el 95 % de su centro están despejados, según la clasificación de la escena y la probabilidad de nubes.
-- Si no hay escena despejada, típico de la temporada lluviosa, se reintenta cada 5 días, hasta 8 veces. La aplicación explica por qué falta la imagen y enlaza a EO Browser y a GFW.
+- Una escena se acepta si al menos el 80 % de una ventana de 640 m y el 95 % de su centro están despejados, según la clasificación, la banda azul y la probabilidad de nubes cuando existe un recorte público de esta última.
+- La aplicación distingue búsqueda pendiente, búsqueda sin escenas aptas, error de consulta o descarga, evidencia parcial y par completo. La ficha muestra el motivo por cada lado cuando está registrado. Se enlaza a EO Browser y GFW para ampliar la búsqueda.
+- Los eventos incompletos son elegibles cada 5 días, con un máximo de 8 búsquedas sin errores. Los errores de descarga quedan registrados y se pueden reintentar. Un lado cuya ventana todavía no abrió o para el que quedan candidatas por revisar se muestra como pendiente.
 
 En la primera carga se obtuvieron 3 pares completos y 11 eventos con solo la imagen anterior. Por ejemplo, en EV-8E455582 (Mariato) se ve bosque el 9 ago 2026 y claros el 24 nov 2026.
 
@@ -82,6 +83,7 @@ La aplicación distingue cuatro fechas:
 ## 8. Verificación y validación del piloto
 
 - El resultado de verificación lo registra una persona y describe ese sitio. **No mide la precisión del sistema.** Los eventos verificados no son aleatorios, porque se eligen por prioridad.
+- Para registrar *cambio visible* o *sin cambio visible* deben cargar ambos recortes Sentinel-2, o el revisor debe documentar una fuente externa que sustente la comparación. La referencia queda guardada con el resultado. Se puede registrar *no evaluable* con cualquier disponibilidad de imágenes.
 - La **validación del piloto** (feb–abr 2026) revisó 50 alertas aleatorias con Sentinel-2 en Google Earth Engine:
   - 21 de 42 evaluables mostraron cambio visible.
   - Por confianza: alta 7 de 7, nominal 14 de 35.
@@ -102,4 +104,5 @@ La aplicación distingue cuatro fechas:
 - El cron de GitHub puede retrasarse en horas de alta demanda.
 - La resolución de 38 m del zoom 12 agrega los píxeles de 10 m de GLAD-S2 y RADD.
 - El mapa de detecciones (teselas de GFW), los mapas base y los enlaces externos requieren conexión. Si la cartografía no carga, la bandeja sigue funcionando.
+- Esri World Imagery es un mapa base de referencia. Sus fechas de captura pueden variar entre lugares y las imágenes pueden quedar desactualizadas.
 - Los distritos son los de geoBoundaries (32 en la región) y pueden no coincidir con divisiones administrativas recientes.

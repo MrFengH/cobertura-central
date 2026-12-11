@@ -50,9 +50,19 @@ function deEvento(e) {
     evidencia: e.evidencia && {
       antes: e.evidencia.antes, despues: e.evidencia.despues, completa: e.evidencia.completa,
       intentos: e.evidencia.intentos, ultimoIntento: e.evidencia.ultimo_intento, generada: e.evidencia.generada,
+      estado: e.evidencia.estado, lados: e.evidencia.lados, error: e.evidencia.error,
     },
     verificacionBase: null,
   };
+}
+
+export const parCompleto = i => !!(i?.evidencia?.antes?.imagen && i?.evidencia?.despues?.imagen);
+export function estadoEvidencia(i) {
+  if (parCompleto(i)) return 'completa';
+  if (i.evidencia?.antes?.imagen || i.evidencia?.despues?.imagen) return 'parcial';
+  if (i.tipo === 'piloto') return 'sin_escenas_aptas';
+  return i.evidencia?.estado || (i.evidencia?.error ? 'error_descarga' :
+    i.evidencia?.intentos ? 'sin_escenas_aptas' : 'pendiente');
 }
 
 function dePiloto(r, origen) {
@@ -93,8 +103,16 @@ export function moverA(id, bandeja) {
   const nombres = { revisada: 'Marcada como revisada', descartada: 'Descartada', pendiente: 'Devuelta a pendientes' };
   registrar(id, nombres[bandeja], { bandeja });
 }
-export function verificar(id, resultado, nota) {
-  registrar(id, `Verificación: ${resultado}`, { verificacion: { resultado, nota, t: new Date().toISOString() }, bandeja: estadoItem(id).bandeja || 'revisada' });
+export function verificar(id, resultado, nota, fuente, parCargado) {
+  fuente = fuente?.trim();
+  if (!RESULTADOS.includes(resultado)) throw new Error('Elige un resultado de verificación.');
+  if (resultado !== 'No evaluable' && !(parCompleto(D.porId.get(id)) && parCargado) && !fuente) {
+    throw new Error('Carga el par Sentinel-2 o documenta una fuente externa para registrar este resultado.');
+  }
+  registrar(id, `Verificación: ${resultado}`, {
+    verificacion: { resultado, nota, ...(fuente ? { fuente } : {}), t: new Date().toISOString() },
+    bandeja: estadoItem(id).bandeja || 'revisada',
+  });
 }
 
 export function caso(id) { return local.casos[id] || null; }

@@ -6,10 +6,10 @@ Aplicación: https://mrfengh.github.io/cobertura-central/
 
 ## Qué hace
 
-1. **Sincroniza cada día** (GitHub Actions, 11:00 UTC) las alertas integradas de Global Forest Watch (GLAD-L, GLAD-S2 y RADD) de la región.
+1. **Sincroniza cada día** (GitHub Actions, 11:00 UTC) las alertas integradas de perturbación de Global Forest Watch para la región (GLAD-L, GLAD-S2, RADD y DIST-ALERT).
 2. **Detecta lo nuevo.** Compara con la base anterior: solo cuenta como nueva una detección que antes no existía. La primera carga histórica nunca se presenta como nueva, y repetir la sincronización con los mismos datos no crea duplicados.
 3. **Agrupa y prioriza.** Une las detecciones cercanas en *posibles eventos de pérdida forestal* y les asigna una prioridad operativa de 0 a 100. La prioridad combina confianza, tamaño, cercanía a un área protegida y recencia.
-4. **Busca evidencia.** Busca automáticamente un par de imágenes Sentinel-2 despejadas, una antes y otra después de cada evento prioritario.
+4. **Busca evidencia.** El flujo diario busca recortes Sentinel-2 antes y después para hasta **40 eventos** elegibles, incluso si GFW mantiene la misma versión. En una ejecución del 10 de diciembre de 2026, una tesela de GFW devolvió HTTP 502 y se conservó la última base válida. La siguiente corrida recuperó la sincronización con `v20261210`. [Fallo](https://github.com/MrFengH/cobertura-central/actions/runs/48695798964) · [Recuperación](https://github.com/MrFengH/cobertura-central/actions/runs/48696015779)
 5. **Notifica.** Muestra un centro de notificaciones en la aplicación. Además puede abrir un Issue de GitHub por corrida cuando aparecen eventos de prioridad alta; GitHub lo envía por correo a quienes siguen el repositorio.
 6. **Apoya la respuesta.** Ofrece bandejas de triaje, verificación visual, casos de seguimiento con responsable y decisión, y un reporte imprimible.
 
@@ -17,9 +17,9 @@ Aplicación: https://mrfengh.github.io/cobertura-central/
 
 | Módulo | Para qué sirve |
 |---|---|
-| **Monitoreo** | Mapa satelital con las detecciones de GFW, los límites distritales y las áreas protegidas, junto a una cola de eventos por prioridad. Al elegir un evento se abre su ficha. |
+| **Monitoreo** | Mapa con las detecciones de GFW, los límites distritales y las áreas protegidas, junto a una cola de eventos por prioridad. El mapa base satelital de Esri sirve de referencia y puede estar desactualizado. |
 | **Alertas** | Bandejas *Nuevas*, *Pendientes*, *Revisadas* y *Descartadas*, con filtros y atajos de teclado (↑↓, R, D, V). |
-| **Verificación** | Comparador antes/después de Sentinel-2 para registrar *cambio visible*, *sin cambio visible* o *no evaluable*. |
+| **Verificación** | Comparador antes/después de Sentinel-2. Para registrar *cambio visible* o *sin cambio visible*, deben cargar los dos recortes o el revisor debe documentar una fuente externa. *No evaluable* está disponible en todos los casos. |
 | **Seguimiento** | Casos con estado, responsable, decisión, próximo paso e historial. Un caso puede publicarse como Issue de GitHub. |
 | **Análisis** | Reporte del período: detecciones por semana y confianza, provincias, distritos, prioridades, verificación e historial de sincronizaciones. Se puede imprimir o guardar en PDF. |
 
@@ -69,6 +69,15 @@ py sync/test_sincronizacion.py
 py sync/sincronizar.py            # usa --forzar para repetir aunque GFW no haya publicado una versión nueva
 ```
 
+Para cargar evidencias en la base local sin consultar GFW:
+
+```powershell
+py sync/evidencias.py
+py sync/evidencias.py --limite 100 --trabajadores 6 --max-escenas 36
+```
+
+Sin `--limite` se recorren todos los eventos elegibles. Por defecto se usan 4 trabajadores y hasta 24 lecturas nuevas por lado. Se pueden configurar de 1 a 12 trabajadores y de 1 a 60 lecturas. El comando actualiza `data/eventos.json` y guarda recortes en `evidencias/`. Para reanudar, vuelve a ejecutar el mismo comando. Los avances se guardan cada 10 eventos y la caché local queda en `.cache-sentinel/`. `--sin-espera` permite adelantar un reintento por día para eventos incompletos. La sincronización diaria mantiene su propio tope de 40.
+
 Para las pruebas funcionales y las capturas (escritorio, proyector y móvil):
 
 ```powershell
@@ -82,7 +91,7 @@ La página no contiene tokens. Los Issues se abren con un enlace prellenado y ca
 
 ## Fuentes
 
-- Alertas integradas de deforestación: Global Forest Watch (UMD GLAD, WUR RADD), CC BY 4.0.
+- Alertas integradas de perturbación (GLAD-L, GLAD-S2, RADD y DIST-ALERT), CC BY 4.0. [Ficha de la fuente integrada](https://datasets.wri.org/datasets/integrated-disturbance-alerts)
 - Sentinel-2 L2A: Copernicus, mediante Earth Search (Element 84).
 - Áreas protegidas: WDPA (UNEP-WCMC e IUCN), con uso no comercial y atribución.
 - Límites distritales: geoBoundaries.

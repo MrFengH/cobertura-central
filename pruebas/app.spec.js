@@ -45,6 +45,7 @@ test('Centro de monitoreo: mapa, cola por prioridad y ficha conectados', async (
   await page.locator('.leaflet-control-layers').hover();
   await expect(page.locator('.leaflet-control-layers-overlays')).toContainText('Detecciones GFW');
   await expect(page.locator('.leaflet-control-layers-overlays')).toContainText('Áreas protegidas');
+  await expect(page.locator('.leaflet-control-attribution')).toContainText('Mapa base de referencia, puede estar desactualizado');
   expect(errores).toEqual([]);
 });
 
@@ -101,6 +102,49 @@ test('Verificación: deslizador y registro del resultado', async ({ page }) => {
   await expect(page.locator('.v-panel .ejes')).toContainText('Cambio visible');
   await page.reload();
   await expect(page.getByLabel('Cambio visible', { exact: true })).toBeChecked();
+});
+
+test('Verificación: estados de búsqueda y fuente externa documentada', async ({ page }) => {
+  const base = leer('eventos.json');
+  const par = base.eventos.find(e => e.evidencia?.completa);
+  const [pendiente, sinEscenas, error, parcial] = base.eventos.filter(e => e.id !== par.id).slice(0, 4);
+  pendiente.evidencia = null;
+  sinEscenas.evidencia = { estado: 'sin_escenas_aptas', lados: { antes: 'sin_escenas_aptas', despues: 'sin_escenas_aptas' } };
+  error.evidencia = { estado: 'error_descarga', lados: { antes: 'error_descarga', despues: 'sin_escenas_aptas' } };
+  parcial.evidencia = { antes: par.evidencia.antes, estado: 'parcial', lados: { antes: 'disponible', despues: 'sin_escenas_aptas' } };
+  await page.route('**/data/eventos.json', r => r.fulfill({ json: { ...base, eventos: [pendiente, sinEscenas, error, parcial, par] } }));
+  await page.goto(`/#/verificacion/${pendiente.id}`);
+  await expect(page.locator('#v-grupos button span')).toHaveText(['1', '1', '1', '1', '1']);
+  await expect(page.locator('.sin-evidencia.grande')).toContainText('Búsqueda pendiente');
+  for (const [evento, texto] of [[sinEscenas, 'Sin escenas aptas'], [error, 'Error al consultar o descargar'], [parcial, 'Evidencia parcial']]) {
+    await page.goto(`/#/verificacion/${evento.id}`);
+    await expect(page.locator('.sin-evidencia.grande')).toContainText(texto);
+  }
+  await expect(page.locator('.sin-evidencia.grande img')).toHaveCount(1);
+  const cambio = page.getByLabel('Cambio visible', { exact: true });
+  await expect(cambio).toBeDisabled();
+  await expect(page.getByLabel('Sin cambio visible', { exact: true })).toBeDisabled();
+  await page.getByLabel('No evaluable', { exact: true }).check();
+  await page.getByRole('button', { name: 'Guardar verificación' }).click();
+  await expect(page.locator('.v-panel .ejes')).toContainText('No evaluable');
+  const fuente = page.getByLabel('Fuente externa');
+  await fuente.fill('   ');
+  await expect(cambio).toBeDisabled();
+  await fuente.fill('Informe de inspección de campo, 9 dic 2026, ficha 14.');
+  await cambio.check();
+  await page.getByRole('button', { name: 'Guardar verificación' }).click();
+  await page.reload();
+  await expect(cambio).toBeChecked();
+  await expect(fuente).toHaveValue('Informe de inspección de campo, 9 dic 2026, ficha 14.');
+});
+
+test('Verificación: un recorte que falla al cargar impide registrar un cambio por el par', async ({ page }) => {
+  const par = EVENTOS.find(e => e.evidencia?.completa);
+  await page.route(`**/${par.evidencia.despues.imagen}`, route => route.abort());
+  await page.goto(`/#/verificacion/${par.id}`);
+  await expect(page.locator('.comparador.grande img')).toHaveCount(2);
+  await expect(page.getByLabel('Cambio visible', { exact: true })).toBeDisabled();
+  await expect(page.getByLabel('No evaluable', { exact: true })).toBeEnabled();
 });
 
 test('Seguimiento: abrir caso, editar, historial y enlace a GitHub sin credenciales', async ({ page }) => {

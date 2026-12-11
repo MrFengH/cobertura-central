@@ -7,6 +7,7 @@ Usa una copia temporal de data/ para no tocar la base real.
 import json, os, shutil, sys, tempfile
 from datetime import date
 from pathlib import Path
+from unittest.mock import patch
 
 ORIGEN = Path(__file__).resolve().parent.parent
 TMP = Path(tempfile.mkdtemp(prefix='cc_prueba_'))
@@ -14,6 +15,10 @@ shutil.copytree(ORIGEN / 'data', TMP / 'data', ignore=shutil.ignore_patterns('es
 os.environ['CC_RAIZ'] = str(TMP)
 sys.path.insert(0, str(Path(__file__).parent))
 import sincronizar as S  # noqa: E402
+import sentinel  # noqa: E402
+from PIL import Image
+import numpy as np
+from rasterio.errors import RasterioIOError
 
 HOY = date(2026, 12, 10)
 
@@ -81,7 +86,63 @@ def prueba():
     assert 90 <= p <= 100 and all(0 <= v <= 1 for v in comp.values()), (p, comp)
     p, _ = S.prioridad(2, .14, None, '2026-09-01', HOY)
     assert p == 0
-    print('OK: 7 pruebas de sincronización superadas')
+
+    # 8. La misma versión permite procesar la cola local en lotes, sin leer GFW.
+    item = {'id': 'escena-prueba', 'properties': {'datetime': '2026-10-01T12:00:00Z'}}
+    def escena(lon, lat, desde, *_):
+        if desde >= '2026-11-01':
+            return None, 'sin_escenas_aptas', None
+        return (item, (.9, 1), Image.new('RGB', (64, 64))), 'disponible', None
+
+    sin_cambios = {n: (TMP / 'data' / n).read_bytes() for n in ('estado/detecciones.json', 'resumen.json')}
+    meta = leer('eventos.json')
+    ultima = leer('sincronizacion.json')['ultima_exitosa']
+    with patch.object(sentinel, '_escena', side_effect=escena), patch.object(S, 'EVIDENCIAS_POR_CORRIDA', 1):
+        with patch.object(S.gfw, 'leer_region', side_effect=AssertionError('GFW no debe leer teselas')) as fuente:
+            for restantes in (2, 1, 0):
+                c, r = S.sincronizar(hoy=HOY, version='v4', log=lambda *_: None)
+                assert c == 0 and r['estado'] == 'sin_cambios' and r['evidencias']['procesados'] == 1, r
+                base = leer('eventos.json')
+                assert sum(e['evidencia'] is None for e in base['eventos']) == restantes
+                assert all(base[k] == v for k, v in meta.items() if k != 'eventos')
+            assert not fuente.called
+    assert leer('sincronizacion.json')['ultima_exitosa'] == ultima
+    assert all((TMP / 'data' / n).read_bytes() == b for n, b in sin_cambios.items())
+    assert len(list((TMP / 'evidencias').glob('*.jpg'))) == 3
+
+    # 9. Una caída de GFW tampoco impide enriquecer eventos ya publicados.
+    with patch.object(sentinel, '_escena', side_effect=escena):
+        c, r = S.sincronizar(hoy=HOY.replace(day=15), leer=roto, version='v6', log=lambda *_: None)
+    assert c == 1 and r['estado'] == 'fallida' and r['evidencias']['procesados'] == 3, r
+    assert leer('sincronizacion.json')['ultima_exitosa'] == ultima
+    assert all((TMP / 'data' / n).read_bytes() == b for n, b in sin_cambios.items())
+    print('OK: 9 pruebas de sincronización superadas')
+
+    # 10. El error de una escena no oculta una candidata válida más allá de la octava.
+    items = [{'id': str(n), 'assets': {'visual': {'href': 'muestra'}}} for n in range(9)]
+    calidades = [RasterioIOError('lectura fallida'), *([(.5, .5)] * 7), (.8, 1)]
+    descartadas = set()
+    with patch.object(sentinel, '_buscar', return_value=items), patch.object(sentinel, '_despejado', side_effect=calidades), \
+         patch.object(sentinel, '_ventana', return_value=np.zeros((3, 64, 64))):
+        r, estado, error = sentinel._escena(-81, 8, '2026-10-01', '2026-10-30', True, 24, None, descartadas)
+        assert r[0]['id'] == '8' and estado == 'disponible' and error is None
+        assert descartadas == {str(n) for n in range(1, 8)}
+
+    # 11. Dos puntos vecinos comparten las consultas mensuales y filtran por su propia huella.
+    def metadatos(identificador, fecha, huella):
+        from shapely.geometry import mapping
+        return {'id': identificador, 'geometry': mapping(huella), 'properties': {'datetime': fecha}}
+
+    with patch.object(sentinel, '_leer_catalogo', return_value=[
+        metadatos('cubre', '2026-11-10', sentinel.box(-81.48, 8, -81.27, 8.2)),
+        metadatos('fuera-de-fecha', '2026-11-02', sentinel.box(-81.48, 8, -81.27, 8.2)),
+        metadatos('fuera-del-centro', '2026-11-12', sentinel.box(-81.46, 8.19, -81.4, 8.23)),
+    ]) as catalogo:
+        for lon in (-81.42, -81.41):
+            r = list(sentinel._buscar(lon, 8.1, '2026-11-03', '2026-11-30', True, TMP))
+            assert [i['id'] for i in r] == ['cubre']
+        assert catalogo.call_count == 1
+    print('OK: 2 pruebas de búsqueda Sentinel-2 superadas')
 
 
 if __name__ == '__main__':

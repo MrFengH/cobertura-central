@@ -2,8 +2,8 @@
 import { D, NIVEL, banda, esc, fecha, num, verificacionDe, modo } from './datos.js';
 
 const BASES = {
-  'Imagen satelital': ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-    { maxZoom: 18, attribution: 'Imágenes © Esri, Maxar, Earthstar Geographics' }],
+  'Imagen satelital de referencia': ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+    { maxZoom: 18, attribution: 'Mapa base de referencia, puede estar desactualizado · Imágenes © Esri, Maxar, Earthstar Geographics' }],
   'Topográfico': ['https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',
     { maxZoom: 16, attribution: '© OpenStreetMap, SRTM · estilo © OpenTopoMap (CC-BY-SA)' }],
   'Calles': ['https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '© OpenStreetMap' }],
@@ -50,7 +50,7 @@ export function crearMapa(el, { alSeleccionar, compacto = false } = {}) {
   const mapa = L.map(el, { zoomControl: !compacto, attributionControl: !compacto, preferCanvas: true, minZoom: 7, maxBounds: [[5.8, -84], [10.4, -77.5]] })
     .fitBounds(REGION);
   const base = Object.fromEntries(Object.entries(BASES).map(([k, [u, o]]) => [k, L.tileLayer(u, o)]));
-  base['Imagen satelital'].addTo(mapa);
+  base['Imagen satelital de referencia'].addTo(mapa);
 
   const distritos = L.geoJSON(D.distritos, {
     style: { color: '#ffffff', weight: 1, opacity: .75, fill: false, dashArray: compacto ? null : '3 3' },
@@ -104,13 +104,19 @@ export function crearMapa(el, { alSeleccionar, compacto = false } = {}) {
       grupo.addLayers([...marcadores.values()]);
       seleccion = sel;
     },
-    seleccionar(id, { volar = true, abrir = false } = {}) {
+    seleccionar(id, { volar = true } = {}) {
       if (seleccion && marcadores.get(seleccion)) marcadores.get(seleccion).setIcon(icono(marcadores.get(seleccion).item, false));
       seleccion = id;
       const m = marcadores.get(id);
       if (!m) return;
       m.setIcon(icono(m.item, true));
-      if (volar) { api.volado = true; grupo.zoomToShowLayer(m, () => { if (abrir) m.openPopup(); }); }
+      if (volar) {
+        api.volado = true;
+        // Un filtro puede eliminar el marcador mientras se mueve el mapa.
+        const punto = m.getLatLng();
+        if (!mapa.hasLayer(m)) mapa.setView(punto, Math.max(mapa.getZoom(), 12));
+        else if (!mapa.getBounds().contains(punto)) mapa.panTo(punto);
+      }
     },
     enfocar(item, zoom = 15) { mapa.setView([item.lat, item.lon], zoom); },
     capas: { gfw, distritos, ap, grupo },

@@ -1,5 +1,5 @@
 // Piezas de interfaz compartidas por los módulos.
-import { D, NIVEL, banda, esc, fecha, fechaHora, num, coord, verificacionDe, bandejaDe, caso } from './datos.js';
+import { D, NIVEL, banda, esc, fecha, fechaHora, num, coord, verificacionDe, bandejaDe, caso, estadoEvidencia } from './datos.js';
 
 export const BANDEJA_NOMBRE = { nueva: 'Nueva', pendiente: 'Pendiente', revisada: 'Revisada', descartada: 'Descartada' };
 
@@ -44,13 +44,33 @@ export function comparador(item, { grande = false } = {}) {
   const una = a || d;
   const motivo = item.tipo === 'piloto'
     ? (item.evidencia ? `Las imágenes de esta alerta se revisaron en Earth Engine (${fecha(item.evidencia.antes?.fecha)} y ${fecha(item.evidencia.despues?.fecha)}); el piloto no guardó los recortes.` : 'Sin imágenes en el piloto.')
-    : !ev.intentos ? 'Las evidencias se generan en la sincronización, empezando por los eventos de mayor prioridad. Este evento aún no se procesó.'
-      : `${!a ? 'No hay escena despejada entre 122 y 30 días antes de la detección. ' : ''}${!d ? 'Todavía no hay una escena despejada posterior (temporada de nubes). ' : ''}Último intento: ${fecha(ev.ultimoIntento)}; se reintenta cada 5 días.`;
+    : motivoEvidencia(item);
   return `<div class="sin-evidencia${grande ? ' grande' : ''}">
     ${una ? `<figure><img src="${una.imagen}" alt="Sentinel-2 del ${fecha(una.fecha)}"><figcaption>${a ? 'Antes' : 'Después'} · ${fecha(una.fecha)}</figcaption></figure>` : ''}
     <p>${motivo}</p>
     <p class="enlaces-ext"><a href="https://apps.sentinel-hub.com/eo-browser/?zoom=15&lat=${item.lat}&lng=${item.lon}" target="_blank" rel="noopener">Buscar escenas en EO Browser</a> · <a href="https://www.globalforestwatch.org/map/?map=${encodeURIComponent(btoa(JSON.stringify({ center: { lat: item.lat, lng: item.lon }, zoom: 14 })))}" target="_blank" rel="noopener">Ver en Global Forest Watch</a></p>
   </div>`;
+}
+
+function motivoEvidencia(item) {
+  const ev = item.evidencia || {};
+  const titulos = {
+    pendiente: 'Búsqueda pendiente.',
+    sin_escenas_aptas: 'Sin escenas aptas en la búsqueda.',
+    error_descarga: 'Error al consultar o descargar imágenes.',
+    parcial: 'Evidencia parcial.',
+  };
+  const motivos = {
+    pendiente: 'falta que se abra la ventana de búsqueda',
+    limite: 'quedan escenas por examinar',
+    sin_escenas_aptas: 'sin escenas aptas',
+    error_descarga: 'error al consultar o descargar',
+  };
+  const detalles = [['antes', 'Anterior'], ['despues', 'Posterior']]
+    .filter(([lado]) => motivos[ev.lados?.[lado]])
+    .map(([lado, nombre]) => `${nombre}: ${motivos[ev.lados[lado]]}.`);
+  if (ev.ultimoIntento) detalles.push(`Último intento: ${fecha(ev.ultimoIntento)}.`);
+  return [titulos[estadoEvidencia(item)], ...detalles].join(' ');
 }
 
 export function activarComparadores(raiz) {

@@ -35,6 +35,8 @@ jobs:
       - name: Sincronizar con GFW y Sentinel-2
         id: sync
         continue-on-error: true   # si falla, igual se publica el registro del fallo; la base válida no se toca
+        env:
+          CC_EVIDENCIAS: '40'
         run: python sync/sincronizar.py ${{ inputs.forzar && '--forzar' || '' }}
       - name: Notificaciones
         env:
