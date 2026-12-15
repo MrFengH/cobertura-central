@@ -1,4 +1,21 @@
 {
- "notificados": {},
+ "notificados": {
+  "EV-D8EB44AB": {
+   "issue": 2,
+   "sync": "S20261215T080459.492Z"
+  },
+  "EV-A46170D2": {
+   "issue": 2,
+   "sync": "S20261215T080459.492Z"
+  },
+  "EV-B1FCFD23": {
+   "issue": 2,
+   "sync": "S20261215T080459.492Z"
+  },
+  "EV-F27D5820": {
+   "issue": 2,
+   "sync": "S20261215T080459.492Z"
+  }
+ },
  "issue_fallo": 1
 }
